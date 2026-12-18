@@ -2,203 +2,298 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4d36">
 <title>パワプロ ドラフト会議</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f7f4,#0b1a14);--card:light-dark(#fff,#12271e);--ink:light-dark(#11241b,#e8f1ec);--mute:light-dark(#5b6e64,#9db3a7);--line:light-dark(#d6e2da,#24413a);--turf:#0f4d36;--turf2:#16694a;--chalk:#f6f3e8;--gold:#ffc83d;--c0:#ff7a1a;--c1:#2f7de1;--c2:#c2378f;--c3:#7a5cd6}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef3ef,#0b1a14);--card:light-dark(#fff,#12271e);--ink:light-dark(#11241b,#e8f1ec);--mute:light-dark(#566a60,#9db3a7);--line:light-dark(#d3e0d7,#24413a);
+  --turf:#0f4d36;--turf2:#16694a;--turf3:#0a3626;--chalk:#f6f3e8;--gold:#ffc83d;--red:#d8432c;
+  --c0:#ff7a1a;--c1:#2f7de1;--c2:#c2378f;--c3:#7a5cd6;--c4:#0f9b8e;--c5:#e0484e;--c6:#6f9a12;--c7:#9a6a2c;
+  --r:14px}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"M PLUS 1p","Noto Sans JP",sans-serif;font-weight:800;line-height:1.1;margin:0}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button:disabled{opacity:.4;cursor:not-allowed}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:"M PLUS 1p","Noto Sans JP",sans-serif;font-weight:800;line-height:1.15;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;background:var(--turf);color:#fff;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- ヘッダー ---- */
+header{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.035) 56px 112px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+header h1{font-size:clamp(22px,4.2vw,34px);letter-spacing:.02em}
+header p{margin:2px 0 0;font-size:13px;opacity:.8}
+.hb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hbtn{background:rgba(255,255,255,.13);color:var(--chalk);min-height:40px;padding:0 12px;font-size:14px}
+body.drafting header p{display:none}
+body.drafting header .wrap{padding-top:8px;padding-bottom:8px}
+body.drafting header h1{font-size:clamp(18px,3vw,24px)}
+#net{display:none;background:var(--gold);color:#1a1200;font-weight:800;border-radius:8px;padding:4px 10px;font-size:14px}
+
+/* ---- 設定画面 ---- */
+#setup{padding:18px 0 36px}
+.sgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.sgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h2{font-size:22px;margin-bottom:12px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;padding:0}
+.way{display:grid;gap:8px}
+.way label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:13px;color:var(--mute);line-height:1.45}
+.way label b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+.way input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--turf2);flex:none}
+.way label:has(input:checked){border-color:var(--turf2);background:light-dark(#eaf5ee,#143326)}
+.code{display:flex;gap:8px;margin:14px 0 8px}
+.code input{flex:1;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:20px;font-weight:700;letter-spacing:.1em}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.warn{background:light-dark(#fff1e0,#3a2a12);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.rules{display:grid;gap:14px}
+.rl{display:grid;gap:6px}
+@media (min-width:560px){.rl{grid-template-columns:8.5em minmax(0,1fr);align-items:center}.rl>.lg{margin:0}.rl .sub{grid-column:2}}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1 1 0;min-width:44px;min-height:40px;padding:0 8px;background:transparent;color:var(--ink);font-size:15px;border-radius:8px;white-space:nowrap}
+.seg button.on{background:var(--turf);color:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.names label{display:flex;align-items:center;gap:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.names label span{width:8px;align-self:stretch;background:var(--pc);flex:none}
+.names input{border:0;background:transparent;min-height:42px;padding:0 10px;width:100%}
+.mode{display:grid;gap:8px}
+@media (min-width:560px){.mode{grid-template-columns:1fr 1fr}}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--turf2);flex:none}
+#topR{width:100%;accent-color:var(--turf2)}
+.start{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+#sumLine{font-size:14px;color:var(--mute);margin:0}
+.startbtn{background:var(--gold);color:#1a1200;min-height:52px;font-size:18px;padding:0 28px;border-radius:12px}
+@media (max-width:559px){.startbtn{width:100%}}
+
+/* ---- 上に固定する指名バー ---- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:15;background:var(--turf3);color:var(--chalk);box-shadow:0 4px 16px rgba(0,0,0,.28);
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:8px max(12px,env(safe-area-inset-left)) 8px;padding-top:max(8px,env(safe-area-inset-top))}
+.bar:empty{display:none}
+.bt{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.bt b{font-family:"M PLUS 1p",sans-serif;font-size:18px}
+.bt span{font-size:12px;opacity:.8;max-width:8em;overflow:hidden;text-overflow:ellipsis}
+.bt em{font-style:normal;font-size:11px;opacity:.6}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.pc{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:44px;padding:3px 10px 3px 12px;border-radius:10px;background:rgba(255,255,255,.08);color:var(--chalk);border-left:5px solid var(--pc);line-height:1.2;text-align:left;max-width:11em}
+.pc .nm{font-size:14px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .stt{font-size:11px;font-weight:400;opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc.done .stt{color:var(--gold);opacity:1;font-weight:700}
+.pc.won{opacity:.6}
+.pc.act{background:var(--chalk);color:#11241b;box-shadow:0 0 0 2px var(--gold)}
+.pc.act .stt{color:#11241b;opacity:.7}
+.pc[aria-disabled]{cursor:default}
+.bar .go{display:flex;justify-content:flex-end}
+.bar .go button{min-height:46px;font-size:16px;padding:0 18px;white-space:nowrap}
+.bar .go p{margin:0;font-size:13px;opacity:.85;text-align:right;max-width:12em}
+@media (max-width:719px){
+  .bar{grid-template-columns:minmax(0,1fr) auto}
+  .bar .bt{flex-direction:row;align-items:baseline;gap:8px}
+  .bar .chips{grid-column:1/-1;grid-row:2}
+  .bar .go{grid-row:1;grid-column:2}
+  .bar .go button{min-height:40px;font-size:15px;padding:0 14px}
+}
+
+/* ---- 指名画面 ---- */
+#board{padding:14px 0 8px;display:none}
+.steps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+.steps::-webkit-scrollbar{display:none}
+.steps span{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.steps span.done{background:transparent;border-color:transparent;text-decoration:line-through;opacity:.6}
+.steps span.now{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.rhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;justify-content:space-between;margin-bottom:4px}
+#rTitle{font-size:clamp(24px,4.6vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#rTitle .rn{font-size:.6em;color:var(--turf2);font-weight:800}
+#rTitle small{font-size:13px;font-family:"Noto Sans JP",sans-serif;font-weight:700;color:var(--mute)}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:40px;cursor:pointer}
+.tools input{width:18px;height:18px;accent-color:var(--turf2)}
+.tools button{background:var(--card);color:var(--ink);border:1px solid var(--line);min-height:40px;font-size:14px;padding:0 12px}
+#hint{margin:0 0 12px;font-size:14px;color:var(--mute)}
+
+.cands{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.cands{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
+.c{container-type:inline-size;position:relative;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:8px}
+.c.sel{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 30%,transparent)}
+.c.taken{opacity:.55}
+.c .ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-right:3.5em}
+.c h3{font-size:22px}
+.c .tm{font-size:13px;color:var(--mute)}
+.sc{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;background:var(--bg);border-radius:8px;padding:2px 8px;display:none}
+.showsc .sc{display:block}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+@container (min-width:360px){.st{grid-template-columns:repeat(7,minmax(0,1fr))}.st.st4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st div{background:var(--bg);border-radius:8px;padding:3px 2px 4px;text-align:center;line-height:1.15}
+.st span{display:block;font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.st b small{font-size:11px;font-weight:700;margin-left:1px}
+.gS{color:#E91E63}.gA{color:#FF69B4}.gB{color:#FF3B30}.gC{color:#FF9500}.gD{color:#FFCC00}.gE{color:#34C759}.gF{color:#32ADE6}.gG{color:#8E8E93}
+.df{display:flex;flex-wrap:wrap;gap:4px;font-size:13px}
+.df span{display:flex;gap:4px;align-items:baseline;background:var(--bg);border-radius:6px;padding:1px 8px}
+.df span.m{box-shadow:inset 0 0 0 2px var(--turf2);font-weight:700}
+.pt{display:flex;flex-wrap:wrap;gap:4px;font-size:13px}
+.pt span{background:var(--bg);border-radius:6px;padding:1px 8px}
+.pt span b{margin-left:3px}
+.pt span.s{box-shadow:inset 0 0 0 2px var(--turf2);font-weight:700}
+.pt span.w{opacity:.6}
+.pt span.cb{background:var(--turf2);color:#fff;font-weight:700}
+.tags{font-size:12.5px;color:var(--mute);line-height:1.6}
+.tags em{font-style:normal;color:var(--ink);font-weight:700}
+.tags i.bad{font-style:normal;color:var(--red)}
+.pick{margin-top:auto;min-height:48px;width:100%;background:var(--card);color:var(--ink);border:2px solid var(--pc);font-size:15px}
+.pick.on{background:var(--pc);color:#fff}
+.got{margin-top:auto;text-align:center;font-weight:700;font-size:14px;padding:10px;border-radius:10px;background:var(--pc);color:#fff}
+.seatpick{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.seatpick button{min-height:64px;font-size:18px;background:var(--card);color:var(--ink);border:2px solid var(--pc);border-left-width:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seatpick small{font-size:12px;font-weight:400;color:var(--mute)}
+.assign{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.as{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--pc);border-radius:var(--r);padding:12px}
+.as p{margin:0 0 8px;font-size:16px}
+.as p small{margin-left:6px;color:var(--mute);font-size:13px}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slots button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:42px;padding:0 12px;font-size:14px}
+.slots button.on{background:var(--turf);color:#fff;border-color:var(--turf)}
+.wait{font-size:14px;color:var(--mute)}
+
+/* ---- 指名ボード ---- */
+#rosters{padding:20px 0 30px}
+#rosters h2{font-size:24px;margin-bottom:10px}
+.pbw{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--card);-webkit-overflow-scrolling:touch}
+.pb{border-collapse:separate;border-spacing:0;width:100%;min-width:calc(5.5em + var(--n)*8.2em);font-size:14px}
+.pb th,.pb td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pb thead th{position:sticky;top:0;background:var(--pc,var(--turf));color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:10em}
+.pb th.sl{position:sticky;left:0;z-index:1;background:var(--card);color:var(--mute);font-size:12px;font-weight:700;white-space:nowrap;width:5.5em;border-right:1px solid var(--line)}
+.pb thead th.sl{z-index:2;background:var(--turf3);color:var(--chalk)}
+.pb td b{display:block;font-size:15px;line-height:1.25}
+.pb td small{display:block;font-size:11px;color:var(--mute)}
+.pb td.e{color:var(--mute);opacity:.5}
+.pb tr.now th,.pb tr.now td{background:light-dark(#fff6d6,#3a3112)}
+.pb tr.gap th,.pb tr.gap td{border-top:3px solid var(--line)}
+.pb tbody tr:last-child th,.pb tbody tr:last-child td{border-bottom:0}
+.done-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.done-acts button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+
+/* ---- 抽選・発表・確認 ---- */
+.ov{position:fixed;inset:0;background:rgba(5,20,14,.82);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov .panel{background:var(--turf);color:var(--chalk);border-radius:20px;padding:clamp(14px,4vw,22px);width:min(560px,100%);border:4px solid var(--gold);max-height:92vh;overflow:auto}
+.ov h2{font-size:26px;text-align:center}
+#lot .panel{text-align:center}
+#lot p{margin:4px 0 16px;opacity:.9}
+.reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px}
+.reel div{border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;background:rgba(255,255,255,.1);border:3px solid transparent;transition:transform .08s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reel div.hit{background:var(--gold);color:#1a1200;transform:scale(1.06);border-color:#fff}
+.reel div.win{background:var(--gold);color:#1a1200;transform:scale(1.12);border-color:#fff;box-shadow:0 0 0 6px rgba(255,200,61,.35)}
+#lotRes{font-size:22px;font-weight:800;min-height:30px;margin-bottom:12px}
+.ov .panel>button,#rev .acts button{background:var(--gold);color:#1a1200;min-width:140px}
+#revSub{text-align:center;margin:2px 0 14px;opacity:.85}
+#revList{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+#revList li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-left:8px solid var(--pc);border-radius:10px;padding:6px 10px}
+#revList .who{font-weight:800;min-width:5em;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#revList .arw{opacity:.7}
+#revList .pl{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}#revList .pl b{font-size:18px}#revList .pl small{opacity:.8;font-size:12px}
+#revList li.dup{background:rgba(255,200,61,.18)}
+#revList .tag{background:var(--gold);color:#1a1200;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px;white-space:nowrap}
+#revNote{text-align:center;min-height:1em;margin:0 0 4px;font-weight:700;color:var(--gold)}
+#rev .panel{padding-bottom:0}
+#rev .acts{text-align:center;position:sticky;bottom:0;background:var(--turf);padding:10px 0 16px}
+#revWait{padding-bottom:16px}
+#revWait{text-align:center;opacity:.85;margin:0}
+#cfm{z-index:25}
+#cfm .panel{background:var(--card);color:var(--ink);border:1px solid var(--line);width:min(460px,100%)}
+#cfm h2{text-align:left;font-size:22px;margin-bottom:8px}
+#cfm p{margin:0 0 16px;color:var(--mute);font-size:15px}
+#cfm .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#cfmNo{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#cfmYes{background:var(--red);color:#fff}
+
+/* ---- 記録 ---- */
+#hist{display:none;padding:22px 0 32px}
+#hist h2{font-size:26px;margin-bottom:12px}
+.hl{display:grid;gap:8px}
+.hi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.hi b{font-size:16px}
+.hi small{color:var(--mute);display:block}
+.hi .acts{display:flex;gap:6px;flex-wrap:wrap}
+.hi button,.hlActs button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:40px;padding:0 12px;font-size:14px}
+.hi button.del,.hlActs button.del{color:var(--red);border-color:var(--red)}
+.hlActs{display:flex;justify-content:flex-end;margin-top:4px}
+.empty{color:var(--mute)}
+#histView{margin-top:16px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:30;max-width:92vw}
 </style>
 </head>
 <body>
-
-<style>
-header{background:var(--turf);color:var(--chalk);background-image:repeating-linear-gradient(90deg,transparent 0 60px,rgba(255,255,255,.04) 60px 120px)}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:18px}
-header h1{font-size:clamp(30px,5vw,46px)}
-header p{margin:6px 0 0;opacity:.85;font-size:14px}
-.hbtn{background:rgba(255,255,255,.12);color:var(--chalk)}
-#net{font-size:13px;background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;display:none}
-</style>
+<div class="bar" id="bar"></div>
 <header><div class="wrap">
   <div><h1>パワプロ ドラフト会議</h1><p>パワプロ2026-2027・現役12球団の全選手（1.40版データ）から、みんなで指名してチームを作ろう</p></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span id="net"></span><button class="hbtn" id="btnHist">記録を見る</button><button class="hbtn" id="btnNew">ホームに戻る</button></div>
+  <div class="hb"><span id="net"></span><button class="hbtn" id="btnHist">記録を見る</button><button class="hbtn" id="btnNew">ホームに戻る</button></div>
 </div></header>
 
-<style>
-#setup{padding:24px 0 32px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.box h2{font-size:22px;margin-bottom:12px}
-.opt{border:0;padding:0;margin:0 0 14px;display:grid;gap:8px}
-.opt legend{font-size:14px;font-weight:700;margin-bottom:6px}
-.opt label.r{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14px;color:var(--mute)}
-.opt label.r b{display:block;color:var(--ink);font-size:16px}
-.opt input[type=radio],.opt input[type=checkbox]{width:20px;height:20px;margin-top:3px;flex:none}
-.opt label.r:has(input:checked){border-color:var(--turf2);background:light-dark(#eef6f1,#143326)}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-width:52px}
-.seg button.on{background:var(--turf2);border-color:var(--turf2);color:#fff}
-.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.names input,.code input{width:100%;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
-.names input:nth-child(1){border-color:var(--c0)}.names input:nth-child(2){border-color:var(--c1)}.names input:nth-child(3){border-color:var(--c2)}.names input:nth-child(4){border-color:var(--c3)}
-input[type=range]{width:100%;accent-color:var(--turf2);min-height:44px}
-.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-.go{background:var(--turf2);color:#fff;font-size:18px;width:100%;margin-top:6px}
-.warn{background:light-dark(#fff4e5,#3a2a12);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
-</style>
 <section id="setup" class="wrap">
  <div class="sgrid">
   <div class="box">
    <h2>遊び方</h2>
-   <fieldset class="opt" id="playWay"><legend>どこで遊ぶ？</legend>
-    <label class="r"><input type="radio" name="way" value="local" checked><span><b>この画面でみんなで</b>1台の画面を囲んで遊ぶ。配信で画面を映して、視聴者の指名を代わりに入力する使い方にも</span></label>
-    <label class="r"><input type="radio" name="way" value="host"><span><b>オンラインで部屋を作る</b>部屋番号を友達に伝えて、それぞれの端末から指名してもらう。ホストはこの画面を開いたままにしてね</span></label>
-    <label class="r"><input type="radio" name="way" value="guest"><span><b>オンラインの部屋に参加する</b>ホストから聞いた部屋番号を入れる</span></label>
+   <fieldset class="way"><legend class="sr">どこで遊ぶ？</legend>
+    <label><input type="radio" name="way" value="local" checked><span><b>この画面でみんなで</b>1台を囲んで、順番に指名する。配信で画面を映して、視聴者の指名を代わりに入力する使い方にも</span></label>
+    <label><input type="radio" name="way" value="host"><span><b>オンラインで部屋を作る</b>部屋番号を友達に伝えて、それぞれの端末から指名してもらう。ホストはこの画面を開いたままにしてね</span></label>
+    <label><input type="radio" name="way" value="guest"><span><b>オンラインの部屋に参加する</b>ホストから聞いた部屋番号を入れる</span></label>
    </fieldset>
    <div id="guestBox" style="display:none">
-    <div class="code"><label for="codeIn" style="font-size:14px;font-weight:700">部屋番号</label><input id="codeIn" maxlength="8" autocomplete="off" placeholder="例：a7k2"></div>
-    <button class="go" id="btnJoin">部屋に入る</button>
+    <div class="code"><input id="codeIn" maxlength="8" autocomplete="off" autocapitalize="off" placeholder="部屋番号" aria-label="部屋番号"><button id="btnJoin">部屋に入る</button></div>
     <p class="hint">ブラウザ同士を直接つなぐ方式です。会社や学校のWi-Fiなど、回線によってはつながらないことがあります。そのときは別の回線（スマホのテザリングなど）で試してください。</p>
     <div id="joinMsg"></div>
    </div>
   </div>
   <div class="box" id="ruleBox">
    <h2>ルール</h2>
-   <fieldset class="opt"><legend>モード</legend>
-    <label class="r"><input type="radio" name="mode" value="pos" checked><span><b>ポジション別ドラフト（14巡）</b>捕・一・二・三・遊・左・中・右・DH・先発・中継ぎ×3・抑えの順に、その枠の候補から指名</span></label>
-    <label class="r"><input type="radio" name="mode" value="free"><span><b>フリードラフト（15人）</b>ポジションばらばらの候補から指名して、自分のチームのどこに置くか決める（控え1枠あり）</span></label>
-   </fieldset>
-   <div class="opt"><legend>参加人数</legend><div class="seg" id="segN"></div>
-    <div class="names" id="names"></div></div>
-   <div class="opt"><legend>毎巡の候補の人数</legend><div class="seg" id="segC"></div><p class="hint" id="cHint"></p></div>
-   <div class="opt"><legend>対象の球団</legend><div class="seg" id="segL"></div></div>
-   <div class="opt"><legend>選手の強さ</legend>
-    <div class="seg" id="segS"></div>
-    <div id="topBox" style="display:none"><input type="range" id="topR" min="10" max="90" step="10" value="50" aria-label="上位何％まで"><p class="hint" id="topHint"></p></div></div>
-   <label class="row" style="font-size:15px;min-height:44px" id="mainLbl"><input type="checkbox" id="mainOnly" checked style="width:20px;height:20px">ポジション別モードでは、その位置がメインポジションの選手だけを出す</label>
-   <button class="go" id="btnStart">ドラフト開始</button>
+   <div class="rules">
+    <fieldset class="mode"><legend class="lg">モード</legend>
+     <div class="way" style="display:contents">
+      <label><input type="radio" name="mode" value="pos" checked><span><b>ポジション別</b>捕手→一塁手→…→抑えの順に、その枠の候補から指名する</span></label>
+      <label><input type="radio" name="mode" value="free"><span><b>フリー</b>ポジションばらばらの候補から指名して、自分のチームのどこに置くか決める</span></label>
+     </div>
+    </fieldset>
+    <div class="rl"><span class="lg">参加人数</span><div class="seg" id="segN"></div><div class="sub names" id="names"></div></div>
+    <div class="rl"><span class="lg">毎巡の候補</span><div class="seg" id="segC"></div><p class="sub hint">参加人数より少なくはできません</p></div>
+    <div class="rl"><span class="lg">控え野手</span><div class="seg" id="segB"></div><p class="sub hint">スタメン9人のあとに、守備位置自由の控え野手を指名します</p></div>
+    <div class="rl"><span class="lg">対象の球団</span><div class="seg" id="segL"></div></div>
+    <div class="rl"><span class="lg">選手の強さ</span><div class="seg" id="segS"></div>
+     <div class="sub" id="topBox" style="display:none"><input type="range" id="topR" min="10" max="90" step="10" value="50" aria-label="上位何％まで"><p class="hint" id="topHint"></p></div></div>
+    <label class="chk" id="mainLbl"><input type="checkbox" id="mainOnly" checked>ポジション別では、その位置がメインポジションの選手だけを出す</label>
+    <div class="start"><p id="sumLine"></p><button class="startbtn" id="btnStart">ドラフト開始</button></div>
+   </div>
   </div>
  </div>
 </section>
 
-<style>
-#board{display:none;padding:18px 0 28px}
-.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
-.steps span{flex:none;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
-.steps span.done{background:var(--turf2);color:#fff;border-color:var(--turf2)}
-.steps span.now{background:var(--gold);color:#1a1200;border-color:var(--gold);font-weight:700}
-.rhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.rhead h2{font-size:clamp(26px,4vw,38px)}
-.rhead small{display:block;font-size:14px;color:var(--mute);font-weight:400;margin-top:4px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tools button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.tools label{font-size:14px;display:flex;gap:6px;align-items:center;min-height:44px}
-.tools input{width:20px;height:20px}
-.seats{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px;font-size:13px}
-.seats span{border-radius:99px;padding:3px 10px;color:#fff}
-</style>
 <section id="board" class="wrap">
   <div class="steps" id="steps"></div>
   <div class="rhead">
     <h2 id="rTitle"></h2>
     <div class="tools" id="tools">
-      <label><input type="checkbox" id="showSc">評価値を表示</label>
+      <label><input type="checkbox" id="showSc">評価値</label>
       <button id="btnReroll">候補を引き直す</button>
       <button id="btnUndo">1巡戻す</button>
     </div>
   </div>
-  <div class="seats" id="seats"></div>
-
-<style>
-.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.c{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative}
-.c.sel{border-color:var(--gold)}
-.c.taken{opacity:.5}
-.c h3{font-size:22px}
-.c .tm{font-size:13px;color:var(--mute)}
-.sc{position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;background:var(--bg);border-radius:8px;padding:2px 8px;display:none}
-.showsc .sc{display:block}
-.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:12px}
-.st div{background:var(--bg);border-radius:8px;padding:3px 4px;text-align:center;line-height:1.25}
-.st b{display:block;font-size:16px}
-.gS{color:#E91E63}.gA{color:#FF69B4}.gB{color:#FF3B30}.gC{color:#FF9500}.gD{color:#FFCC00}.gE{color:#34C759}.gF{color:#32ADE6}.gG{color:#8E8E93}
-.df{font-size:13px;display:flex;flex-wrap:wrap;gap:4px}
-.df span{background:var(--bg);border-radius:6px;padding:1px 7px}
-.df span.m{outline:2px solid var(--turf2);font-weight:700}
-.pt{font-size:13px;line-height:1.5}
-.pt span{display:inline-block;background:var(--bg);border-radius:6px;padding:0 6px;margin:2px 4px 0 0}
-.pt span.s{font-weight:700;outline:1px solid var(--turf2)}
-.pt span.w{opacity:.6}
-.tags{font-size:12px;color:var(--mute);min-height:18px}
-.tags em{font-style:normal;color:var(--ink);font-weight:700}
-.tags i.bad{font-style:normal;color:#e0331f}
-.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:auto}
-.picks button{min-height:44px;padding:0 6px;font-size:14px;background:var(--bg);color:var(--ink);border:2px solid var(--pc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.picks button.on{background:var(--pc);color:#fff}
-.got{font-size:13px;font-weight:700;text-align:center;padding:6px;border-radius:8px;color:#fff}
-</style>
+  <p id="hint"></p>
   <div class="cands" id="cands"></div>
-
-<style>
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--turf);color:var(--chalk);border-radius:0 0 14px 14px;padding:10px 14px;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(1208px,100%);z-index:15;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
-.bar:empty{display:none}
-.status span.now{opacity:.85}
-.status span.done{color:var(--gold)}
-.status span.won{opacity:.9}
-.bar p{margin:0;font-weight:700}
-.bar .acts{display:flex;gap:8px;flex-wrap:wrap}
-.bar button{background:var(--gold);color:#1a1200}
-.status{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-.status span b{font-weight:700}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.assign{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;width:100%}
-.assign p{margin:0 0 6px}
-.slots{display:flex;flex-wrap:wrap;gap:6px}.bar .slots button{background:rgba(255,255,255,.15);color:var(--chalk);min-height:40px;padding:0 12px}.bar .slots button.on{background:var(--gold);color:#1a1200}
-</style>
-  <div class="bar" id="bar"></div>
 </section>
 
-<style>
-#lot{position:fixed;inset:0;background:rgba(5,20,14,.82);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-#lot .panel{background:var(--turf);color:var(--chalk);border-radius:20px;padding:24px;width:min(560px,100%);text-align:center;border:4px solid var(--gold)}
-#lot h2{font-size:28px;margin-bottom:6px}
-#lot p{margin:0 0 16px;opacity:.9}
-.reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px}
-.reel div{border-radius:14px;padding:18px 8px;font-size:20px;font-weight:800;background:rgba(255,255,255,.1);border:3px solid transparent;transition:transform .08s}
-.reel div.hit{background:var(--gold);color:#1a1200;transform:scale(1.06);border-color:#fff}
-.reel div.win{background:var(--gold);color:#1a1200;transform:scale(1.12);border-color:#fff;box-shadow:0 0 0 6px rgba(255,200,61,.35)}
-#lotRes{font-size:22px;font-weight:800;min-height:30px;margin-bottom:12px}
-#lot button{background:var(--gold);color:#1a1200}
-</style>
-<style>
-#rev{position:fixed;inset:0;background:rgba(5,20,14,.82);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-#rev .panel{background:var(--turf);color:var(--chalk);border-radius:20px;padding:22px;width:min(560px,100%);border:4px solid var(--gold);max-height:92vh;overflow:auto}
-#rev h2{font-size:26px;text-align:center}
-#revSub{text-align:center;margin:2px 0 14px;opacity:.85}
-#revList{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
-#revList li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-left:8px solid var(--pc);border-radius:12px;padding:10px 12px}
-#revList .who{font-weight:800;min-width:5em}
-#revList .arw{opacity:.7}
-#revList .pl{flex:1;min-width:0}#revList .pl b{font-size:20px;display:block}#revList .pl small{opacity:.8}
-#revList li.dup{background:rgba(255,200,61,.18)}
-#revList .tag{background:var(--gold);color:#1a1200;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px;white-space:nowrap}
-#revNote{text-align:center;min-height:1em;margin:0 0 12px;font-weight:700;color:var(--gold)}
-#rev .acts{text-align:center}#rev button{background:var(--gold);color:#1a1200;min-width:140px}
-#revWait{text-align:center;opacity:.85;margin:0}
-</style>
-<div id="rev" role="dialog" aria-modal="true" aria-labelledby="revT"><div class="panel">
+<div id="rev" class="ov" role="dialog" aria-modal="true" aria-labelledby="revT"><div class="panel">
   <h2 id="revT">指名結果</h2><p id="revSub"></p>
   <ul id="revList"></ul>
   <p id="revNote" aria-live="polite"></p>
@@ -206,77 +301,32 @@ input[type=range]{width:100%;accent-color:var(--turf2);min-height:44px}
   <p id="revWait">ホストが進めるのを待っています…</p>
 </div></div>
 
-<div id="lot" role="dialog" aria-modal="true" aria-labelledby="lotT"><div class="panel">
+<div id="lot" class="ov" role="dialog" aria-modal="true" aria-labelledby="lotT"><div class="panel">
   <h2 id="lotT">抽選！</h2><p id="lotSub"></p>
   <div class="reel" id="reel"></div>
   <div id="lotRes" aria-live="polite"></div>
   <button id="btnLotOk" style="display:none">OK</button>
 </div></div>
 
-<style>
-#cfm{position:fixed;inset:0;background:rgba(5,20,14,.7);display:none;align-items:center;justify-content:center;z-index:25;padding:16px}
-#cfm .panel{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;width:min(460px,100%);border:1px solid var(--line)}
-#cfm h2{font-size:24px;margin-bottom:8px}
-#cfm p{margin:0 0 16px;color:var(--mute);font-size:15px}
-#cfm .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-#cfmNo{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-#cfmYes{background:#d8432c;color:#fff}
-</style>
-<div id="cfm" role="dialog" aria-modal="true" aria-labelledby="cfmT"><div class="panel">
+<div id="cfm" class="ov" role="dialog" aria-modal="true" aria-labelledby="cfmT"><div class="panel">
   <h2 id="cfmT">ドラフトをやめてホームに戻る？</h2>
   <p id="cfmMsg"></p>
   <div class="acts"><button id="cfmNo">キャンセル</button><button id="cfmYes">ホームに戻る</button></div>
 </div></div>
 
-<style>
-#rosters{padding:0 0 28px}
-#rosters h2{font-size:24px;margin:8px 0 12px}
-.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
-.team{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.team h3{font-size:20px;padding:10px 14px;color:#fff}
-.team ol{list-style:none;margin:0;padding:4px 0}
-.team li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;padding:6px 14px;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
-.team li:first-child{border-top:0}
-.team li .k{color:var(--mute);font-size:13px}
-.team li .t{color:var(--mute);font-size:12px}
-.team li.empty .n{color:var(--mute)}
-.done-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.done-acts button{background:var(--turf2);color:#fff}
-.note{font-size:13px;color:var(--mute);margin-top:8px}
-</style>
 <section id="rosters" class="wrap" style="display:none">
-  <h2 id="rosTitle">チーム</h2>
-  <div class="rg" id="rg"></div>
+  <h2 id="rosTitle">指名ボード</h2>
+  <div id="rg"></div>
   <div class="done-acts" id="doneActs"></div>
   <p class="note" id="saveNote"></p>
 </section>
 
-<style>
-#hist{display:none;padding:22px 0 32px}
-#hist h2{font-size:28px;margin-bottom:12px}
-.hl{display:grid;gap:10px}
-.hi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-.hi b{font-size:17px}
-.hi small{color:var(--mute);display:block}
-.hi .acts{display:flex;gap:6px;flex-wrap:wrap}
-.hi button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:40px}
-.empty{color:var(--mute)}
-#histView{margin-top:16px}
-.hi button.del,.hlActs button.del{color:#d8432c;border-color:#d8432c}
-.hlActs{display:flex;justify-content:flex-end;margin-top:4px}
-.hlActs button{background:var(--bg);border:1px solid var(--line);min-height:40px}
-</style>
 <section id="hist" class="wrap">
   <h2>ドラフトの記録</h2>
   <div class="hl" id="hl"><p class="empty">読み込み中…</p></div>
   <div id="histView"></div>
 </section>
 
-<style>
-footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
-footer a{color:inherit}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:30}
-</style>
 <footer><div class="wrap">選手データ：<a href="https://www.baseless.org/data/source/2026/index.html">baseless.org パワフルプロ野球2026-2027 デフォルト選手データ（1.40版）</a>。評価値は「球速・変化球重視」「守備位置ごとの重要能力」を基にした目安で、候補を同じくらいの強さでそろえるために使っています。</div></footer>
 <div id="toast" role="status"></div>
 
@@ -304,7 +354,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const grade=v=>v>=90?'S':v>=80?'A':v>=70?'B':v>=60?'C':v>=50?'D':v>=40?'E':v>=20?'F':'G';
 const decSp=s=>[...s].map(c=>SPN[A36.indexOf(c)]).filter(Boolean);
 const decAll=s=>{const o=[];for(let i=0;i+1<s.length;i+=2){const v=SPD[A36.indexOf(s[i])*62+A36.indexOf(s[i+1])];if(v){const neg=v[0]==='-';const n=neg?v.slice(1):v;o.push({n,bad:neg||/.[ＥＦＧ]$/.test(n)});}}return o;};
-const COLORS=['var(--c0)','var(--c1)','var(--c2)','var(--c3)'];
+const COLORS=[0,1,2,3,4,5,6,7].map(i=>'var(--c'+i+')');
 const DPOS=['投','捕','一','二','三','遊','外'];
 
 const ALL=[],KEYID={};
@@ -319,7 +369,7 @@ const P=k=>typeof k==='number'?ALL[k]:(k!=null&&KEYID[k]!=null?ALL[KEYID[k]]:nul
 const FT={"パワーヒッター":15,"広角打法":12,"プルヒッター":12,"アベレージヒッター":12,"対ストレート○":10,"逆境○":8,"ラインドライブ":8,"代打○":4,"ローボールヒッター":8,"恐怖の満塁男":8,"チャンスメーカー":6,"チャンスＢ":6,"初球○":6,"走塁Ａ":6,"送球Ａ":6,"意外性":6,"盗塁Ａ":6,"走塁Ｂ":6,"対左投手Ｂ":6,"守備職人":6,"インコースヒッター":6,"アウトコースヒッター":6,"ハイボールヒッター":6,"送球Ｃ":4,"盗塁Ｂ":4,"走塁Ｃ":4,"対左投手Ｃ":4,"チャンスＣ":4,"盗塁Ｃ":4,"送球Ｂ":4,"流し打ち":4,"対変化球○":4,"調子極端":4,"バント職人":4,"内野安打○":2,"サヨナラ男":2,"満塁男":2,"決勝打":2,"固め打ち":2,"粘り打ち":2,"マルチ弾":2,"レーザービーム":2,"悪球打ち":2,"いぶし銀":2,"バント○":2,"キャッチャーＢ":2,"かく乱":2,"存在感":2,"フレーミング◎":2,"ホーム突入":1,"キャッチャーＣ":1,"ホーム死守":1,"ダメ押し":1,"フレーミング○":1,"ブロッキング":1,"調子安定":1,"選球眼":0,"ヘッドスライディング":0,"死球集中":0,"カット打ち":0,"チームプレイ○":0,"夏男":0,"春男":0,"オリックスキラー":0,"国際大会○":0,"巨人キラー":0,"ヤクルトキラー":0,"秋男":0,"楽天キラー":0,"阪神キラー":0,"走塁Ｆ":-6,"ロッテキラー":0,"ファイターズキラー":0,"ホークスキラー":0,"プレッシャーラン":0,"DeNAキラー":0,"西武キラー":0,"高速チャージ":0,"お祭り男":0,"対左投手Ｅ":-2,"盗塁Ｅ":-2,"三振":-2,"チャンスＥ":-2,"キャッチャーＥ":-2,"盗塁Ｆ":-2,"エラー":-2,"送球Ｅ":-4,"走塁Ｅ":-4,"チャンスＦ":-4,"併殺":-4,"対左投手Ｆ":-6,"送球Ｆ":-6,"キャッチャーＦ":-6,"対左投手Ｇ":-6,"キャッチャーＧ":-10};
 const PT={"ノビＡ":12,"球持ち○":10,"ノビＢ":10,"奪三振":8,"キレ○":6,"勝ち運":6,"ノビＣ":4,"緩急○":4,"対ピンチＢ":4,"調子極端":2,"ジャイロボール":4,"クイックＢ":2,"クイックＡ":2,"ナチュラルシュート":2,"荒れ球":2,"真っスラ":2,"回またぎ○":2,"クロスファイヤー":2,"尻上がり":2,"火消し":2,"クイックＣ":1,"リリース○":1,"逃げ球":1,"内角攻め":1,"打球反応○":1,"存在感":1,"対左打者Ｅ":0,"打たれ強さＣ":0,"対左打者Ｃ":0,"牽制○":0,"打たれ強さＥ":0,"一発":0,"フライボールピッチャー":0,"ゴロピッチャー":0,"対ランナー":0,"緊急登板○":0,"打たれ強さＢ":0,"テンポ○":0,"ストライク先行":0,"要所○":0,"ポーカーフェイス":0,"低め○":0,"対ランナー○":0,"対左打者Ｂ":0,"ボール先行":0,"調子安定":0,"オリックスキラー":0,"ホークスキラー":0,"巨人キラー":0,"打たれ強さＦ":0,"中日キラー":0,"秋男":0,"ファイターズキラー":0,"広島キラー":0,"阪神キラー":0,"打たれ強さＡ":0,"夏男":0,"鉄腕":0,"西武キラー":0,"立ち上がり○":0,"春男":0,"国際大会○":0,"対ピンチＣ":0,"球速安定":0,"対ピンチＥ":0,"クイックＥ":-2,"対ピンチＦ":-2,"四球":-2,"抜け球":-2,"ノビＥ":-2,"乱調":-2,"対左打者Ｆ":-2,"力配分":-2,"寸前":-4,"スロースターター":-4,"対左打者Ｇ":-4,"クイックＦ":-4,"負け運":-4,"ノビＦ":-6,"ノビＧ":-6,"軽い球":-8};
 
-const WT={"P":{"base":147,"con":0.025,"conBase":40,"normal":1.5,"same":3,"sameWeak":-1,"sink":2,"slurve":2,"strong":2,"v":1,"weak":0.5,"stBaseS":50,"stS":0.15,"stBaseR":40,"stR":0.05},"R":{"aPen":5,"dCut":60,"dPen":25,"gPen":20,"mid":0.6,"sPen":5,"traj":8},"W":{"DH":{"a":0.05,"c":0.05,"d":0.05,"m":1.7,"p":1.85,"s":0.7},"一":{"a":0.4,"c":0.7,"d":0.5,"m":1,"p":1.5,"s":0.4},"三":{"a":0.7,"c":0.55,"d":0.6,"m":1,"p":1.7,"s":0.7},"中":{"a":0.8,"c":0.6,"d":1.6,"m":0.6,"p":0.6,"s":1.5},"二":{"a":0.8,"c":0.7,"d":1.3,"m":0.8,"p":0.9,"s":1},"右":{"a":1.2,"c":0.6,"d":1,"m":0.9,"p":1.3,"s":1},"左":{"a":0.8,"c":0.6,"d":0.7,"m":0.9,"p":1.4,"s":0.9},"捕":{"a":1.1,"c":0.7,"d":0.8,"m":0.8,"p":1.1,"s":0.7},"遊":{"a":0.95,"c":0.8,"d":1.35,"m":0.8,"p":0.8,"s":1}}};
+const WT={"P":{"base":147,"con":0.025,"conBase":40,"normal":1.5,"same":3,"sameWeak":-1,"sink":2,"slurve":2,"strong":2,"v":1,"weak":0.5,"stBaseS":50,"stS":0.15,"stBaseR":40,"stR":0.05},"R":{"aPen":5,"dCut":60,"dPen":25,"gPen":20,"mid":0.6,"sPen":5,"traj":8},"W":{"DH":{"a":0.05,"c":0.05,"d":0.05,"m":2,"p":2.1,"s":0.7},"一":{"a":0.5,"c":0.9,"d":0.7,"m":1.2,"p":1.8,"s":0.6},"三":{"a":0.7,"c":0.55,"d":0.75,"m":1.05,"p":1.6,"s":0.75},"中":{"a":0.9,"c":0.6,"d":1.4,"m":0.55,"p":0.55,"s":1.3},"二":{"a":0.8,"c":0.7,"d":1.3,"m":0.8,"p":0.9,"s":1},"右":{"a":1.2,"c":0.6,"d":0.95,"m":0.9,"p":1,"s":1},"左":{"a":0.8,"c":0.6,"d":0.7,"m":0.9,"p":1.4,"s":0.9},"捕":{"a":1.2,"c":0.7,"d":0.8,"m":0.8,"p":1.1,"s":0.7},"遊":{"a":0.9,"c":0.8,"d":1.35,"m":0.8,"p":0.8,"s":1}}};
 const W=WT.W,WR=WT.R,WP=WT.P;
 const DIX={捕:1,一:2,二:3,三:4,遊:5,左:6,中:6,右:6};
 const defAt=(x,pos)=>{const v=x.df[DIX[pos]];return v==null?20:v;};
@@ -361,30 +411,37 @@ const BASE=[
  {k:'捕',label:'捕手',pos:'捕'},{k:'一',label:'一塁手',pos:'一'},{k:'二',label:'二塁手',pos:'二'},{k:'三',label:'三塁手',pos:'三'},{k:'遊',label:'遊撃手',pos:'遊'},
  {k:'左',label:'左翼手',pos:'左'},{k:'中',label:'中堅手',pos:'中'},{k:'右',label:'右翼手',pos:'右'},{k:'DH',label:'指名打者',pos:'DH'},
  {k:'先発',label:'先発投手',role:'先'},{k:'中継ぎ1',label:'中継ぎ①',role:'中'},{k:'中継ぎ2',label:'中継ぎ②',role:'中'},{k:'中継ぎ3',label:'中継ぎ③',role:'中'},{k:'抑え',label:'抑え投手',role:'抑'}];
-const FREE=[...BASE,{k:'控え',label:'控え',any:true}];
-const slotsOf=mode=>mode==='free'?FREE:BASE;
+const MARU='①②③④⑤';
+const BENCH=n=>Array.from({length:n},(_,i)=>({k:'控え'+(i+1),label:'控え野手'+MARU[i],bench:true}));
+/* 控え野手は野手の後ろ・投手の前に入れる。bench<0 は昔のフリーモード（控え1枠・誰でも可） */
+function slotsOf(mode,bench){bench=bench??0;
+  if(bench<0)return [...BASE,{k:'控え',label:'控え',any:true}];
+  return [...BASE.slice(0,9),...BENCH(Math.min(5,bench)),...BASE.slice(9)];}
+const benchOf=d=>d&&d.cfg&&d.cfg.bench!=null?d.cfg.bench:((d&&d.mode)==='free'?-1:0);
+const SLd=d=>slotsOf(d.mode||'pos',benchOf(d));
 const isOF=p=>['左','中','右'].includes(p);
 const posChar=p=>isOF(p)?'外':p;
 function eligible(x,slot,mode,mainOnly){
   if(slot.any)return true;
+  if(slot.bench)return x.type==='B';
   if(slot.role){if(x.type!=='P')return false;if(mode==='free')return true;return mainOnly?x.role[0]===slot.role:x.role.includes(slot.role);}
   if(x.type!=='B')return false;if(slot.pos==='DH')return true;
   const c=posChar(slot.pos);return mainOnly?x.ps[0]===c:x.ps.includes(c);}
-const score=(x,slot)=>slot.role?pScore(x,slot.role):slot.any?x.best:bScore(x,slot.pos,S?S.mode:'pos');
+const score=(x,slot)=>slot.role?pScore(x,slot.role):(slot.any||slot.bench)?x.best:bScore(x,slot.pos,S?S.mode:'pos');
 const inLeague=(x,lg)=>lg==='all'||(lg==='se'?x.t<6:x.t>=6);
 
 /* ================= 状態 ================= */
-const CFG={way:'local',mode:'pos',n:2,cand:5,league:'all',strength:'all',top:50,mainOnly:true,names:['','','','']};
+const CFG={way:'local',mode:'pos',n:2,cand:5,league:'all',strength:'all',top:50,mainOnly:true,names:['','','','','','','',''],bench:0};
 let S=null,showSc=false;
-const nSlots=()=>slotsOf(S.mode).length;
+const nSlots=()=>SLd(S).length;
 const nm=i=>(S.names[i]||'プレイヤー'+(i+1));
-function blank(){const n=CFG.n,L=slotsOf(CFG.mode).length;
+function blank(){const n=CFG.n,L=slotsOf(CFG.mode,CFG.bench).length;
   return {id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v:0,mode:CFG.mode,n,names:Array.from({length:n},(_,i)=>CFG.names[i].trim()||'プレイヤー'+(i+1)),
-    cfg:{cand:Math.max(CFG.cand,n),league:CFG.league,top:CFG.strength==='all'?100:CFG.top,mainOnly:CFG.mainOnly},
+    cfg:{cand:Math.max(CFG.cand,n),league:CFG.league,top:CFG.strength==='all'?100:CFG.top,mainOnly:CFG.mainOnly,bench:CFG.bench},
     created:Date.now(),updated:Date.now(),round:0,stamp:1,cands:[],sel:Array(n).fill(null),won:Array(n).fill(null),phase:'pick',queue:[],lot:null,lots:[],asg:Array(n).fill(null),
     picks:Array.from({length:n},()=>Array(L).fill(null)),log:[]};}
 const drafted=()=>{const s=new Set();S.picks.forEach(a=>a.forEach(k=>{if(k!=null)s.add(k)}));S.won.forEach(k=>{if(k!=null)s.add(k)});return s;};
-const openSlots=(i,x)=>slotsOf(S.mode).map((s,r)=>({s,r})).filter(({s,r})=>S.picks[i][r]==null&&eligible(x,s,S.mode,false));
+const openSlots=(i,x)=>SLd(S).map((s,r)=>({s,r})).filter(({s,r})=>S.picks[i][r]==null&&eligible(x,s,S.mode,false));
 const canPlace=(i,x)=>S.mode!=='free'||openSlots(i,x).length>0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const pick1=a=>a[Math.floor(Math.random()*a.length)];
@@ -392,7 +449,7 @@ const pick1=a=>a[Math.floor(Math.random()*a.length)];
 /* ---- 候補を作る ---- */
 function topCut(list,top){if(top>=100)return list;const k=Math.max(1,Math.ceil(list.length*top/100));return list.slice(0,k);}
 function genPos(){
-  const slot=BASE[S.round],used=drafted(),{cand,league,top,mainOnly}=S.cfg;
+  const slot=SLd(S)[S.round],used=drafted(),{cand,league,top,mainOnly}=S.cfg;
   const tries=[[mainOnly,top],[false,top],[false,100]];
   for(const [mo,tp] of tries){
     let pool=ALL.filter(x=>inLeague(x,league)&&eligible(x,slot,'pos',mo)).map(x=>({id:x.id,sc:score(x,slot)})).sort((a,b)=>b.sc-a.sc);
@@ -427,7 +484,7 @@ const gen=()=>S.mode==='free'?genFree():genPos();
 const LK='pwdraft.current.v2',HK='pwdraft.history';
 function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-const isDone=d=>d.round>=slotsOf(d.mode||'pos').length;
+const isDone=d=>d.round>=SLd(d).length;
 function snapshotOf(d){return {id:d.id,mode:d.mode||'pos',n:d.n||d.names.length,created:d.created,updated:d.updated,names:d.names,cfg:d.cfg||null,round:d.round,picks:d.picks,log:d.log,done:isDone(d)};}
 function persist(){
   if(NET.role==='guest')return;
@@ -496,91 +553,129 @@ function spTags(x){
   if(!x.all.length)return '特殊能力なし';
   const key=x.type==='B'?k=>KEYB.includes(k):k=>/^(ノビ[ＡＢ]|球持ち○|奪三振|キレ○)$/.test(k);
   return x.all.map(o=>o.bad?`<i class="bad">${esc(o.n)}</i>`:key(o.n)?`<em>${esc(o.n)}</em>`:esc(o.n)).join('・');}
-function dfLine(x){return [...x.ps].map((c,i)=>{const v=x.df[DPOS.indexOf(c)];return `<span class="${i===0?'m':''}">${c} <b class="g${grade(v??0)}">${v??'-'}</b></span>`;}).join('');}
+function dfLine(x){return [...x.ps].map((c,i)=>{const v=x.df[DPOS.indexOf(c)];return `<span class="${i===0?'m':''}">${c}<b class="g${grade(v??0)}">${v??'-'}</b></span>`;}).join('');}
 const canSee=i=>NET.role==='local'||iControl(i);
 const selOf=i=>NET.role==='guest'&&i===NET.seat&&S.won[i]==null?(NET.mySel??S.sel[i]):S.sel[i];
+
+/* ---- 今だれが指名しているか（この端末で操作できる人のうち1人） ---- */
+let ACT=null;
+const myTurnSeats=()=>[...Array(S.n).keys()].filter(i=>iControl(i)&&S.won[i]==null);
+function activeSeat(){
+  if(NET.role==='guest')return NET.seat;
+  const c=myTurnSeats();if(!c.length)return null;
+  if(ACT!=null&&c.includes(ACT))return ACT;
+  ACT=c.find(i=>selOf(i)==null)??c[0];return ACT;}
+function advanceActive(){const c=myTurnSeats();if(!c.length)return;const cur=c.indexOf(ACT);
+  for(let k=1;k<=c.length;k++){const i=c[(cur+k)%c.length];if(selOf(i)==null){ACT=i;return;}}}
+
 function card(id){
-  const x=ALL[id];const free=S.mode==='free';const slot=free?null:BASE[S.round];
+  const x=ALL[id];const free=S.mode==='free';const slot=free?null:SLd(S)[S.round];
   const sc=free?x.best:score(x,slot);
-  const wonBy=S.won.indexOf(id);
+  const wonBy=S.won.indexOf(id);const a=activeSeat();
   let body='';
   if(x.type==='B'){
-    const mainD=slot&&!slot.role&&slot.pos!=='DH'?defAt(x,slot.pos):x.df[DPOS.indexOf(x.ps[0])];
+    const mainD=slot&&slot.pos&&slot.pos!=='DH'?defAt(x,slot.pos):x.df[DPOS.indexOf(x.ps[0])];
     const st=[['弾道',x.traj,null],['ミート',x.m],['パワー',x.p],['走力',x.s],['肩力',x.a],['守備',mainD??0],['捕球',x.c]];
-    body=`<div class="st">${st.map(([l,v,g])=>g===null?`<div>${l}<b>${v}</b></div>`:`<div>${l}<b class="g${grade(v)}">${grade(v)}${v}</b></div>`).join('')}</div><div class="df">${dfLine(x)}</div>`;
+    body=`<div class="st">${st.map(([l,v,g])=>g===null?`<div><span>${l}</span><b>${v}</b></div>`:`<div><span>${l}</span><b class="g${grade(v)}">${grade(v)}<small>${v}</small></b></div>`).join('')}</div><div class="df">${dfLine(x)}</div>`;
   }else{
     const info=pInfo(x);
-    body=`<div class="st"><div>球速<b>${x.v}</b></div><div>コン<b class="g${grade(x.c)}">${grade(x.c)}${x.c}</b></div><div>スタ<b class="g${grade(x.st)}">${grade(x.st)}${x.st}</b></div><div>適性<b style="font-size:14px">${esc(x.role)}</b></div></div>
-    <div class="pt">${[...x.pitches].sort((a,b)=>a.k-b.k).map(p=>`<span class="${pw(p)>WP.normal?'s':pw(p)<WP.normal?'w':''}">${esc(p.n)}${p.k===0?'':p.a}</span>`).join('')}${info.combo.map(c=>`<span class="s">${c}</span>`).join('')}</div>`;
+    body=`<div class="st st4"><div><span>球速</span><b>${x.v}<small>km</small></b></div><div><span>コントロール</span><b class="g${grade(x.c)}">${grade(x.c)}<small>${x.c}</small></b></div><div><span>スタミナ</span><b class="g${grade(x.st)}">${grade(x.st)}<small>${x.st}</small></b></div><div><span>適性</span><b>${esc(x.role)}</b></div></div>
+    <div class="pt">${[...x.pitches].sort((a,b)=>a.k-b.k).map(p=>`<span class="${pw(p)>WP.normal?'s':pw(p)<WP.normal?'w':''}">${esc(p.n)}${p.k===0?'':`<b>${p.a}</b>`}</span>`).join('')}${info.combo.map(c=>`<span class="cb">${c}</span>`).join('')}</div>`;
   }
   body+=`<div class="tags">${spTags(x)}</div>`;
-  let foot;
-  if(wonBy>=0)foot=`<div class="got" style="background:${COLORS[wonBy]}">${esc(nm(wonBy))}が獲得</div>`;
-  else{const active=S.phase==='pick'||S.phase==='repick';
-    foot=`<div class="picks">${[...Array(S.n).keys()].map(i=>{const on=canSee(i)&&selOf(i)===id;const ok=active&&S.won[i]==null&&iControl(i)&&canPlace(i,x);
-      return `<button class="${on?'on':''}" style="--pc:${COLORS[i]}" data-p="${i}" data-k="${id}" ${ok?'':'disabled'}>${esc(nm(i))}</button>`;}).join('')}</div>`;}
-  const anySel=[...Array(S.n).keys()].some(i=>canSee(i)&&selOf(i)===id);
-  return `<article class="c ${anySel?'sel':''} ${wonBy>=0?'taken':''}"><span class="sc">評価 ${sc}</span><h3>${esc(x.n)}</h3><div class="tm">${esc(TEAMS[x.t])}${x.type==='B'?'　'+esc(x.ps[0])+'がメイン':'　投手'}</div>${body}${foot}</article>`;}
-function render(){render0();fitBar();}
+  let foot;const active=S.phase==='pick'||S.phase==='repick';
+  if(wonBy>=0)foot=`<div class="got" style="--pc:${COLORS[wonBy]}">${esc(nm(wonBy))}が獲得</div>`;
+  else if(!active||a==null)foot='';
+  else{const on=selOf(a)===id;const ok=canPlace(a,x);
+    foot=`<button class="pick ${on?'on':''}" style="--pc:${COLORS[a]}" data-pick="${id}" ${ok?'':'disabled'}>${!ok?'置ける枠がありません':on?'指名中（もう一度押すと取り消し）':(NET.role==='guest'?'この選手を指名':esc(nm(a))+'が指名')}</button>`;}
+  const mine=a!=null&&selOf(a)===id;
+  const sub=x.type==='B'?esc(x.ps[0])+'がメイン':'投手・'+esc(x.role);
+  return `<article class="c ${mine?'sel':''} ${wonBy>=0?'taken':''}" style="${a!=null?'--pc:'+COLORS[a]:''}"><div class="ch"><h3>${esc(x.n)}</h3><span class="tm">${esc(TEAMS[x.t])}　${sub}</span><span class="sc">${sc}</span></div>${body}${foot}</article>`;}
+
+function chip(i,state,txt){const a=activeSeat();const ctl=iControl(i)&&S.won[i]==null&&(S.phase==='pick'||S.phase==='repick');
+  return `<button class="pc ${state} ${a===i&&ctl&&NET.role!=='guest'?'act':''}" style="--pc:${COLORS[i]}" ${ctl&&NET.role!=='guest'?`data-act="${i}"`:'tabindex="-1" aria-disabled="true"'}><span class="nm">${esc(nm(i))}${NET.role==='guest'&&i===NET.seat?'（あなた）':''}</span><span class="stt">${esc(txt)}</span></button>`;}
+
+function render(){render0();fitBar();document.body.classList.toggle('drafting',!!S&&S.round<nSlots());
+  const ac=document.querySelector('#bar .pc.act');if(ac){const ch=ac.parentNode;const l=ac.offsetLeft-ch.offsetLeft,r=l+ac.offsetWidth;if(l<ch.scrollLeft||r>ch.scrollLeft+ch.clientWidth)ch.scrollLeft=l-8;}}
 function render0(){
   const on=!!S;$('setup').style.display=on?'none':'';
-  if(!on){$('board').style.display='none';$('rosters').style.display='none';renderSetup();return;}
-  const N=nSlots(),SL=slotsOf(S.mode),free=S.mode==='free',guest=NET.role==='guest';
+  if(!on){$('board').style.display='none';$('rosters').style.display='none';$('bar').innerHTML='';renderSetup();return;}
+  const N=nSlots(),SL=SLd(S),free=S.mode==='free',guest=NET.role==='guest';
   $('board').style.display=S.round<N?'block':'none';$('rosters').style.display='';
-  $('steps').innerHTML=SL.map((s,i)=>`<span class="${i<S.round?'done':i===S.round?'now':''}">${free?(i+1)+'人目':s.k}</span>`).join('');
-  $('seats').innerHTML=[...Array(S.n).keys()].map(i=>`<span style="background:${COLORS[i]}">${esc(nm(i))}${NET.role!=='local'?(NET.owners[i]!=null?'：オンライン':'：ホストの画面'):''}${guest&&i===NET.seat?'（あなた）':''}</span>`).join('');
-  if(guest&&NET.seat==null){$('rTitle').innerHTML='どのプレイヤーとして参加する？<small>自分の名前を選んでください</small>';
-    $('cands').innerHTML='';$('tools').style.display='none';
-    $('bar').innerHTML=`<div class="acts">${[...Array(S.n).keys()].map(i=>`<button data-seat="${i}" ${NET.owners[i]!=null?'disabled':''}>${esc(nm(i))}</button>`).join('')}</div>`;renderRosters(S,$('rg'));return;}
+  $('steps').innerHTML=SL.map((s,i)=>`<span class="${i<S.round?'done':i===S.round?'now':''}">${free?(i+1):esc(s.k.replace(/控え(\d)/,'控$1'))}</span>`).join('');
+  const nowStep=$('steps').querySelector('.now');if(nowStep)$('steps').scrollLeft=nowStep.offsetLeft-$('steps').clientWidth/2;
+  if(guest&&NET.seat==null){
+    $('rTitle').innerHTML='どのプレイヤーとして参加する？';$('hint').textContent='自分の名前を選んでください。ほかの人が選んだ名前は選べません。';
+    $('cands').className='seatpick';
+    $('cands').innerHTML=[...Array(S.n).keys()].map(i=>`<button data-seat="${i}" style="--pc:${COLORS[i]}" ${NET.owners[i]!=null?'disabled':''}>${esc(nm(i))}${NET.owners[i]!=null?'<small>参加中</small>':''}</button>`).join('');
+    $('tools').style.display='none';$('bar').innerHTML=`<div class="bt"><b>部屋 ${esc(NET.code)}</b><span>名前を選んでください</span></div>`;
+    renderRosters(S,$('rg'));return;}
   $('tools').style.display=guest?'none':'flex';
   if(S.round<N){
-    const lg={all:'',se:'・セ・リーグ',pa:'・パ・リーグ'}[S.cfg.league];const tp=S.cfg.top<100?'・上位'+S.cfg.top+'%':'';
-    $('rTitle').innerHTML=free?`第${S.round+1}巡　ポジション自由<small>候補から1人ずつ指名して、自分のチームのどこに置くか決めます${lg}${tp}</small>`:`第${S.round+1}巡　${SL[S.round].label}<small>候補から1人ずつ指名。かぶったら抽選${lg}${tp}</small>`;
-    $('cands').className='cands'+(showSc?' showsc':'');
-    $('cands').innerHTML=S.cands.map(card).join('');
-    let bar='';
+    const lg={all:'',se:'セ・リーグ',pa:'パ・リーグ'}[S.cfg.league];const tp=S.cfg.top<100?'上位'+S.cfg.top+'%':'';
+    const cond=[lg,tp].filter(Boolean).join('・');
+    const slotName=free?'ポジション自由':SL[S.round].label;
+    $('rTitle').innerHTML=`<span class="rn">第${S.round+1}巡</span>${esc(slotName)}${cond?`<small>${cond}</small>`:''}`;
+    const a=activeSeat();
+    let hint='';
     if(S.phase==='pick'||S.phase==='repick'){
-      const waiting=[...Array(S.n).keys()].filter(i=>S.won[i]==null);
-      const st=[...Array(S.n).keys()].map(i=>{const w=S.won[i],s=selOf(i);const t=w!=null?'獲得：'+ALL[w].n:s!=null?'選択完了':'選択中';return `<span class="${w!=null?'won':s!=null?'done':'now'}"><i class="dot" style="background:${COLORS[i]}"></i><b>${esc(nm(i))}</b>：${esc(t)}</span>`;}).join('');
-      const ready=waiting.every(i=>S.sel[i]!=null);
-      bar=`<div class="status">${S.phase==='repick'?'<span>抽選に外れた人は、残りから選び直してください</span>':''}${st}</div><div class="acts">${guest?'<p style="font-weight:400">全員が選んだら、ホストが確定します</p>':`<button id="btnOk" ${ready?'':'disabled'}>指名を確定</button>`}</div>`;}
-    else if(S.phase==='lottery'){bar=`<p>抽選中…</p>`;}
-    else if(S.phase==='reveal'){bar=`<p>指名結果を発表中…</p>`;}
+      if(a==null)hint=guest?'獲得が決まりました。ほかの人の指名を待っています。':'この端末で指名する人はいません。みんなの指名を待っています。';
+      else hint=(S.phase==='repick'?'抽選に外れたので、残りの候補から選び直してください。':'')+(guest?'指名したい選手の「この選手を指名」を押してください。':`${nm(a)}の番です。指名したい選手を押してください。ほかの人の番にするときは、上の名前を押します。`);}
+    else if(S.phase==='assign')hint='獲得した選手を、自分のチームのどの枠に置くか決めてください。';
+    else if(S.phase==='lottery')hint='抽選中です。';else if(S.phase==='reveal')hint='指名結果を発表しています。';
+    $('hint').textContent=hint;
+    if(S.phase==='assign'){
+      $('cands').className='assign';
+      $('cands').innerHTML=[...Array(S.n).keys()].map(i=>{const x=ALL[S.won[i]];const cur=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];
+        const btns=iControl(i)?openSlots(i,x).map(({s,r})=>`<button class="${cur===r?'on':''}" data-asg="${i}" data-r="${r}">${s.label}</button>`).join(''):`<span class="wait">${S.asg[i]!=null?esc(SL[S.asg[i]].label)+'に配置':'選んでいます…'}</span>`;
+        return `<div class="as" style="--pc:${COLORS[i]}"><p><b>${esc(nm(i))}</b>　${esc(x.n)}<small>${esc(TEAMS[x.t])}</small></p><div class="slots">${btns}</div></div>`}).join('');}
+    else{$('cands').className='cands'+(showSc?' showsc':'');$('cands').innerHTML=S.cands.map(card).join('');}
+    let bar='';const ids=[...Array(S.n).keys()];
+    const head=`<div class="bt"><b>第${S.round+1}巡</b><span>${esc(slotName)}</span><em>${S.round+1}/${N}</em></div>`;
+    if(S.phase==='pick'||S.phase==='repick'){
+      const chips=ids.map(i=>{const w=S.won[i],s=selOf(i);return chip(i,w!=null?'won':s!=null?'done':'now',w!=null?'獲得：'+ALL[w].n:s!=null?'選択完了':'選択中');}).join('');
+      const ready=ids.filter(i=>S.won[i]==null).every(i=>S.sel[i]!=null);
+      const left=ids.filter(i=>S.won[i]==null&&S.sel[i]==null).length;
+      bar=`${head}<div class="chips">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?'指名を確定':'あと'+left+'人'}</button>`}</div>`;}
     else if(S.phase==='assign'){
-      bar=`<div class="assign">${[...Array(S.n).keys()].map(i=>{const x=ALL[S.won[i]];const cur=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];
-        const btns=iControl(i)?openSlots(i,x).map(({s,r})=>`<button class="${cur===r?'on':''}" data-asg="${i}" data-r="${r}">${s.label}</button>`).join(''):(S.asg[i]!=null?esc(slotsOf(S.mode)[S.asg[i]].label):'選択中…');
-        return `<div><p><i class="dot" style="background:${COLORS[i]}"></i>${esc(nm(i))}：${esc(x.n)}をどこに置く？</p><div class="slots">${btns}</div></div>`}).join('')}</div>
-        ${guest?'':`<div class="acts"><button id="btnPlace" ${S.asg.every(a=>a!=null)?'':'disabled'}>配置して次へ</button></div>`}`;}
+      const chips=ids.map(i=>{const r=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];return chip(i,r!=null?'done':'now',r!=null?SL[r].label:'配置中');}).join('');
+      bar=`${head}<div class="chips">${chips}</div><div class="go">${guest?'<p>全員が置いたら、ホストが進めます</p>':`<button id="btnPlace" ${S.asg.every(v=>v!=null)?'':'disabled'}>配置して次へ</button>`}</div>`;}
+    else bar=`${head}<div class="go"><p>${S.phase==='lottery'?'抽選中…':'指名結果を発表中…'}</p></div>`;
     $('bar').innerHTML=bar;
     $('btnReroll').disabled=!(S.phase==='pick'&&S.sel.every(v=>v==null)&&S.won.every(v=>v==null));
     $('btnUndo').disabled=!(S.log.length&&S.phase==='pick'&&S.won.every(v=>v==null));
-  }
+  }else $('bar').innerHTML='';
   renderRosters(S,$('rg'));
-  $('rosTitle').textContent=S.round>=N?'ドラフト完了！全チームのメンバー':'ここまでの指名';
-  $('doneActs').innerHTML=guest?'':`<button data-csv="cur">CSVで保存</button><button data-copy="cur">結果をコピー</button>`;
+  $('rosTitle').textContent=S.round>=N?'ドラフト完了！指名ボード':'指名ボード';
+  $('doneActs').innerHTML=guest?'':`<button data-csv="cur">CSVで保存</button><button data-copy="cur">表をコピー</button>`;
   showNet();}
-function fitBar(){const b=$('bar');const on=!!S&&$('board').style.display!=='none';document.body.style.paddingTop=on?b.offsetHeight+'px':'';}
+function fitBar(){const b=$('bar');const on=!!S&&b.innerHTML!=='';document.body.style.paddingTop=on?b.offsetHeight+'px':'';}
 addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe($('bar'));
+
+/* ---- 指名ボード（行＝枠、列＝プレイヤー） ---- */
 function renderRosters(d,el){
-  const SL=slotsOf(d.mode||'pos');
-  el.innerHTML=d.picks.map((row,i)=>`<div class="team"><h3 style="background:${COLORS[i]}">${esc(d.names[i]||'プレイヤー'+(i+1))}</h3><ol>${SL.map((s,r)=>{const x=P(row[r]);return `<li class="${x?'':'empty'}"><span class="k">${s.label}</span><span class="n">${x?esc(x.n):'—'}</span><span class="t">${x?esc(TEAMS[x.t]):''}</span></li>`}).join('')}</ol></div>`).join('');}
+  const SL=SLd(d);const n=d.picks.length;const live=d===S&&S.round<SL.length;
+  el.innerHTML=`<div class="pbw"><table class="pb" style="--n:${n}"><thead><tr><th class="sl" scope="col">枠</th>${d.picks.map((_,i)=>`<th scope="col" style="--pc:${COLORS[i]}">${esc(d.names[i]||'プレイヤー'+(i+1))}</th>`).join('')}</tr></thead>
+  <tbody>${SL.map((s,r)=>`<tr class="${live&&d.mode!=='free'&&r===S.round?'now':''} ${s.role&&!SL[r-1]?.role?'gap':''}${s.bench&&!SL[r-1]?.bench?' gap':''}"><th class="sl" scope="row">${s.label}</th>${d.picks.map(row=>{const x=P(row[r]);return x?`<td><b>${esc(x.n)}</b><small>${esc(TEAMS[x.t])}</small></td>`:'<td class="e">—</td>'}).join('')}</tr>`).join('')}</tbody></table></div>`;}
 
 /* ---- 設定画面 ---- */
 function renderSetup(){
   document.querySelectorAll('[name=way]').forEach(r=>r.checked=r.value===CFG.way);
   document.querySelectorAll('[name=mode]').forEach(r=>r.checked=r.value===CFG.mode);
   $('guestBox').style.display=CFG.way==='guest'?'':'none';$('ruleBox').style.display=CFG.way==='guest'?'none':'';
-  const seg=(id,vals,cur,lab)=>$(id).innerHTML=vals.map(v=>`<button data-set="${id}" data-v="${v}" class="${String(v)===String(cur)?'on':''}">${lab(v)}</button>`).join('');
-  seg('segN',[2,3,4],CFG.n,v=>v+'人');
+  const seg=(id,vals,cur,lab)=>$(id).innerHTML=vals.map(v=>`<button data-set="${id}" data-v="${v}" class="${String(v)===String(cur)?'on':''}" aria-pressed="${String(v)===String(cur)}">${lab(v)}</button>`).join('');
+  seg('segN',[2,3,4,5,6,7,8],CFG.n,v=>v);
   if(CFG.cand<CFG.n)CFG.cand=CFG.n;
-  seg('segC',[4,5,6,7].filter(v=>v>=CFG.n),CFG.cand,v=>v+'人');
-  $('cHint').textContent='参加人数より少なくはできません';
-  seg('segL',['all','se','pa'],CFG.league,v=>({all:'12球団',se:'セ・リーグのみ',pa:'パ・リーグのみ'}[v]));
-  seg('segS',['all','top'],CFG.strength,v=>v==='all'?'全選手から':'一定以上の強さだけ');
-  $('topBox').style.display=CFG.strength==='top'?'':'none';$('topR').value=CFG.top;$('topHint').textContent=`各ポジションの評価値で上位${CFG.top}%の選手だけを出します`;
+  seg('segC',[4,5,6,7,8].filter(v=>v>=CFG.n),CFG.cand,v=>v);
+  seg('segB',[0,1,2,3,4,5],CFG.bench,v=>v?v+'人':'なし');
+  seg('segL',['all','se','pa'],CFG.league,v=>({all:'12球団',se:'セのみ',pa:'パのみ'}[v]));
+  seg('segS',['all','top'],CFG.strength,v=>v==='all'?'全選手':'強い選手だけ');
+  $('topBox').style.display=CFG.strength==='top'?'':'none';$('topR').value=CFG.top;$('topHint').textContent=`守備位置ごとの評価で上位${CFG.top}%の選手だけを出します`;
   $('mainLbl').style.display=CFG.mode==='pos'?'flex':'none';$('mainOnly').checked=CFG.mainOnly;
-  const nb=$('names');const cur=[...nb.querySelectorAll('input')].map(i=>i.value);if(cur.length)CFG.names=[0,1,2,3].map(i=>cur[i]??CFG.names[i]);
-  nb.innerHTML=[...Array(CFG.n).keys()].map(i=>`<input id="nm${i}" maxlength="12" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}の名前" value="${esc(CFG.names[i]||'')}">`).join('');
+  const nb=$('names');const cur=[...nb.querySelectorAll('input')].map(i=>i.value);if(cur.length)cur.forEach((v,i)=>CFG.names[i]=v);
+  nb.innerHTML=[...Array(CFG.n).keys()].map(i=>`<label style="--pc:${COLORS[i]}"><span></span><input id="nm${i}" maxlength="12" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}の名前" value="${esc(CFG.names[i]||'')}"></label>`).join('');
+  const L=slotsOf(CFG.mode,CFG.bench).length;
+  $('sumLine').textContent=`${CFG.n}人で${L}${CFG.mode==='free'?'人ずつ':'巡'}・毎巡${Math.max(CFG.cand,CFG.n)}人から指名${CFG.bench?'・控え野手'+CFG.bench+'人':''}`;
   $('btnStart').textContent=CFG.way==='host'?'部屋を作ってドラフト開始':'ドラフト開始';}
 
 /* ================= 進行 ================= */
@@ -598,16 +693,16 @@ function nextLottery(){
   S.lot=null;
   const left=[...Array(S.n).keys()].filter(i=>S.won[i]==null);
   if(left.length){left.forEach(i=>S.sel[i]=null);
-    left.forEach(i=>{if(!S.cands.some(id=>!S.won.includes(id)&&canPlace(i,ALL[id]))){const used=drafted();const c=ALL.filter(x=>inLeague(x,S.cfg.league)&&!used.has(x.id)&&!S.cands.includes(x.id)&&canPlace(i,x)&&(S.mode==='free'||eligible(x,BASE[S.round],'pos',false)));if(c.length)S.cands.push(pick1(c).id);}});
+    left.forEach(i=>{if(!S.cands.some(id=>!S.won.includes(id)&&canPlace(i,ALL[id]))){const used=drafted();const c=ALL.filter(x=>inLeague(x,S.cfg.league)&&!used.has(x.id)&&!S.cands.includes(x.id)&&canPlace(i,x)&&(S.mode==='free'||eligible(x,SLd(S)[S.round],'pos',false)));if(c.length)S.cands.push(pick1(c).id);}});
     S.phase='repick';startPhase();lsSet(LK,S);render();changed();return;}
   if(S.mode==='free'){S.phase='assign';startPhase();S.asg=Array(S.n).fill(null);[...Array(S.n).keys()].forEach(i=>{const o=openSlots(i,ALL[S.won[i]]);if(o.length===1)S.asg[i]=o[0].r;});lsSet(LK,S);render();changed();return;}
   commitRound();}
 function lotDone(){const L=S.lot;if(!L)return;S.won[L.winner]=L.key;S.lots.push({key:L.key,who:L.who,winner:L.winner});L.who.forEach(i=>{if(i!==L.winner)S.sel[i]=null;});nextLottery();}
 function commitRound(){
-  const SL=slotsOf(S.mode);
+  const SL=SLd(S);
   S.log.push({slot:S.mode==='free'?null:SL[S.round].k,cands:[...S.cands],won:[...S.won],lots:S.lots,slots:S.mode==='free'?[...S.asg]:null});
   [...Array(S.n).keys()].forEach(i=>{const r=S.mode==='free'?S.asg[i]:S.round;S.picks[i][r]=S.won[i];});
-  S.round++;S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.asg=Array(S.n).fill(null);S.lots=[];S.lot=null;S.phase='pick';startPhase();
+  S.round++;ACT=null;S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.asg=Array(S.n).fill(null);S.lots=[];S.lot=null;S.phase='pick';startPhase();
   S.cands=S.round<nSlots()?gen():[];
   persist();render();changed();
   if(S.round>=nSlots()){toast('ドラフト完了！');$('rosters').scrollIntoView({behavior:'smooth'});}else window.scrollTo({top:$('board').offsetTop-$('bar').offsetHeight-8,behavior:'smooth'});}
@@ -617,7 +712,7 @@ function maybeReveal(){
   const R=S&&S.rev;if(!R||S.phase!=='reveal'){$('rev').style.display='none';NET.lastRev=null;return;}
   if(NET.lastRev===R.id)return;NET.lastRev=R.id;
   const cnt={};R.items.forEach(o=>cnt[o.k]=(cnt[o.k]||0)+1);
-  const SL=slotsOf(S.mode);
+  const SL=SLd(S);
   $('revT').textContent=(R.from==='repick'?'再指名の結果':'第'+(R.round+1)+'巡の指名結果');
   $('revSub').textContent=S.mode==='free'?'ポジション自由':SL[R.round].label;
   $('revList').innerHTML=R.items.map(o=>{const x=ALL[o.k];const dup=cnt[o.k]>1;
@@ -649,11 +744,13 @@ function maybeLottery(){
 /* ================= 操作 ================= */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.set){const v=t.dataset.v;const k={segN:'n',segC:'cand',segL:'league',segS:'strength'}[t.dataset.set];CFG[k]=/^\d+$/.test(v)?+v:v;renderSetup();return;}
+  if(t.dataset.set){const v=t.dataset.v;const k={segN:'n',segC:'cand',segB:'bench',segL:'league',segS:'strength'}[t.dataset.set];CFG[k]=/^\d+$/.test(v)?+v:v;renderSetup();return;}
   if(t.dataset.seat!==undefined&&S){NET.seat=+t.dataset.seat;sendGuest({t:'seat',seat:NET.seat});render();return;}
-  if(t.dataset.p!==undefined&&S){const i=+t.dataset.p,k=+t.dataset.k;
+  if(t.dataset.act!==undefined&&S){ACT=+t.dataset.act;render();return;}
+  if(t.dataset.pick!==undefined&&S){const k=+t.dataset.pick;const i=activeSeat();if(i==null||!(S.phase==='pick'||S.phase==='repick'))return;
     if(NET.role==='guest'){NET.mySel=NET.mySel===k?null:k;sendGuest({t:'sel',sel:NET.mySel});render();return;}
-    S.sel[i]=S.sel[i]===k?null:k;lsSet(LK,S);render();changed();return;}
+    S.sel[i]=S.sel[i]===k?null:k;if(S.sel[i]!=null)advanceActive();lsSet(LK,S);render();changed();
+    if(S.sel[i]!=null&&activeSeat()!==i&&selOf(activeSeat())==null)window.scrollTo({top:$('board').offsetTop-$('bar').offsetHeight-8,behavior:'smooth'});return;}
   if(t.dataset.asg!==undefined){const i=+t.dataset.asg,r=+t.dataset.r;
     if(NET.role==='guest'){NET.myAsg=r;sendGuest({t:'asg',asg:r});render();return;}
     S.asg[i]=r;lsSet(LK,S);render();changed();return;}
@@ -687,7 +784,7 @@ document.addEventListener('click',e=>{
     S.cands=gen();lsSet(LK,S);showView('draft');render();}return;}
 });
 function goHome(){leaveNet();S=null;lsSet(LK,null);$('lot').style.display='none';$('rev').style.display='none';$('hist').style.display='none';render();window.scrollTo({top:0});}
-function readNames(){CFG.names=[0,1,2,3].map(i=>$('nm'+i)?$('nm'+i).value:CFG.names[i]);}
+function readNames(){CFG.names=[0,1,2,3,4,5,6,7].map(i=>$('nm'+i)?$('nm'+i).value:CFG.names[i]);}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.name==='way'){readNames();CFG.way=t.value;renderSetup();}
   if(t.name==='mode'){readNames();CFG.mode=t.value;renderSetup();}
@@ -702,14 +799,14 @@ let HIST={},CFM_ACT=null;
 async function loadHist(){
   HIST={...lsGet(HK,{})};
   const list=Object.values(HIST).sort((a,b)=>b.updated-a.updated);
-  $('hl').innerHTML=list.length?list.map(d=>{const N=slotsOf(d.mode||'pos').length;const dt=new Date(d.updated);const ds=`${dt.getFullYear()}/${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`;
+  $('hl').innerHTML=list.length?list.map(d=>{const N=SLd(d).length;const dt=new Date(d.updated);const ds=`${dt.getFullYear()}/${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`;
     return `<div class="hi"><div><b>${esc(d.names.join(' vs '))}</b><small>${ds}　${d.mode==='free'?'フリー':'ポジション別'}　${d.round>=N?'完了':'途中（'+d.round+'/'+N+'巡）'}</small></div><div class="acts"><button data-view="${esc(d.id)}">チームを見る</button>${d.round<N?`<button data-resume="${esc(d.id)}">続きから</button>`:''}<button data-csv="${esc(d.id)}">CSV</button><button data-copy="${esc(d.id)}">コピー</button><button class="del" data-del="${esc(d.id)}">削除</button></div></div>`}).join('')+`<div class="hlActs"><button class="del" data-delall="1">記録をすべて削除</button></div>`:'<p class="empty">まだ記録がありません。</p>';}
 function askCfm(title,msg,yes,act){$('cfmT').textContent=title;$('cfmMsg').textContent=msg;$('cfmYes').textContent=yes;CFM_ACT=act;$('cfm').style.display='flex';$('cfmNo').focus();}
 function delHist(ids){const h=lsGet(HK,{});ids.forEach(id=>delete h[id]);lsSet(HK,h);
   if(S&&ids.includes(S.id)&&!isDone(S)&&$('hist').style.display==='block'){S=null;lsSet(LK,null);}
   $('histView').innerHTML='';loadHist();toast(ids.length>1?'記録をすべて削除しました':'記録を削除しました');}
 function rows(d){
-  const SL=slotsOf(d.mode||'pos');const lab=x=>x?x.n+'('+TEAMS[x.t]+')':'';const names=d.names;
+  const SL=SLd(d);const lab=x=>x?x.n+'('+TEAMS[x.t]+')':'';const names=d.names;
   const out=[['チーム表'],['枠',...names.flatMap(n=>[n,'球団'])]];
   SL.forEach((s,r)=>out.push([s.label,...d.picks.flatMap(row=>{const x=P(row[r]);return [x?x.n:'',x?TEAMS[x.t]:''];})]));
   out.push([],['指名の記録'],['巡',...names.map(n=>n+'の指名'),'抽選','候補']);
