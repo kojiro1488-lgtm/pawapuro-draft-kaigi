@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#eef3ef,#0b1a14);--card:light-dark(#fff,#12271e);--ink:light-dark(#11241b,#e8f1ec);--mute:light-dark(#566a60,#9db3a7);--line:light-dark(#d3e0d7,#24413a);
   --turf:#0f4d36;--turf2:#16694a;--turf3:#0a3626;--chalk:#f6f3e8;--gold:#ffc83d;--red:#d8432c;
-  --c0:#ff7a1a;--c1:#2f7de1;--c2:#c2378f;--c3:#7a5cd6;--c4:#0f9b8e;--c5:#e0484e;--c6:#6f9a12;--c7:#9a6a2c;
+  --c0:#ff7a1a;--c1:#2f7de1;--c2:#c2378f;--c3:#7a5cd6;--c4:#0f9b8e;--c5:#e0484e;--c6:#6f9a12;--c7:#9a6a2c;--c8:#3d9be9;--c9:#e8a317;--c10:#5b8c5a;--c11:#b5487a;--c12:#4b5fc4;--c13:#d0683a;--c14:#2aa7b8;--c15:#8a8f2a;
   --r:14px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -60,6 +60,10 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 .seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
 .seg button{flex:1 1 0;min-width:44px;min-height:40px;padding:0 8px;background:transparent;color:var(--ink);font-size:15px;border-radius:8px;white-space:nowrap}
 .seg button.on{background:var(--turf);color:#fff}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;color:var(--mute);margin-top:10px}
+.field input{min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:17px;color:var(--ink);font-weight:400}
+.seg button.more{flex:1.2 1 0}
+#segN2{margin-top:2px}
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
 .names label{display:flex;align-items:center;gap:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .names label span{width:8px;align-self:stretch;background:var(--pc);flex:none}
@@ -89,6 +93,9 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 .pc .stt{font-size:11px;font-weight:400;opacity:.75;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc.done .stt{color:var(--gold);opacity:1;font-weight:700}
 .pc.won{opacity:.6}
+.chips.many .pc{max-width:7em;padding:2px 8px 2px 8px;min-height:40px}
+.chips.many .pc .nm{font-size:13px}
+@media (max-width:719px){.chips.many .pc{min-height:34px;flex-direction:row;align-items:center;gap:4px;padding:0 8px;max-width:9em;border-left-width:4px}.chips.many .pc .stt{display:none}.chips.many .pc::after{content:'';flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.7}.chips.many .pc.done::after{background:var(--gold);border-color:var(--gold);opacity:1}.chips.many .pc.won::after{background:currentColor}.chips.many .pc .nm{font-size:12.5px}}
 .pc.act{background:var(--chalk);color:#11241b;box-shadow:0 0 0 2px var(--gold)}
 .pc.act .stt{color:#11241b;opacity:.7}
 .pc[aria-disabled]{cursor:default}
@@ -195,6 +202,8 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 .reel div.win{background:var(--gold);color:#1a1200;transform:scale(1.12);border-color:#fff;box-shadow:0 0 0 6px rgba(255,200,61,.35)}
 #lotRes{font-size:22px;font-weight:800;min-height:30px;margin-bottom:12px}
 .ov .panel>button,#rev .acts button{background:var(--gold);color:#1a1200;min-width:140px}
+#rev.many .panel{width:min(880px,100%)}
+@media (min-width:640px){#rev.many #revList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #revSub{text-align:center;margin:2px 0 14px;opacity:.85}
 #revList{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
 #revList li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-left:8px solid var(--pc);border-radius:10px;padding:6px 10px}
@@ -231,6 +240,37 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 #histView{margin-top:16px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- オーダー ---- */
+.luT{font-size:24px;margin:24px 0 10px}
+.lut{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}
+.lut::-webkit-scrollbar{display:none}
+.lut button{flex:none;background:var(--card);color:var(--ink);border:2px solid var(--line);border-left:6px solid var(--pc);min-height:42px;font-size:14px;padding:0 12px}
+.lut button.on{background:var(--pc);color:#fff;border-color:var(--pc)}
+.lub{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--pc);border-radius:var(--r);padding:14px}
+.luh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.luh h3{font-size:20px}
+.lua{display:flex;gap:6px;flex-wrap:wrap}
+.lua button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:40px;font-size:14px;padding:0 12px}
+.lul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;max-width:760px}
+.lul li{display:grid;grid-template-columns:2em 6.2em minmax(0,22em) 3.6em auto;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+.lul li:last-child{border-bottom:0}
+.lul .no{font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:20px;text-align:center;color:var(--pc)}
+.lul select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 6px;font-size:15px;width:100%}
+.lul .ps{font-weight:800;font-size:16px;text-align:center}
+.lul .nmv{font-weight:700}.lul .nmv small{margin-left:6px;font-weight:400;color:var(--mute);font-size:12px}
+.lul .dv{text-align:center;font-weight:800}.lul .dv small{font-size:11px;margin-left:1px}
+.lul .dv .ng{font-size:11px;color:var(--red);font-weight:700}.lul .dv .dh{font-size:12px;color:var(--mute)}
+.lul .ms{display:flex;gap:3px}.lul .ms b{width:1.4em;text-align:center;font-size:14px}
+@media (max-width:519px){.lul li{grid-template-columns:1.5em 5.6em minmax(0,1fr) 3em}.lul .ms{display:none}}
+.lul li.lhd{font-size:11px;color:var(--mute);padding:0;border:0}.lul li.lhd span{text-align:center}.lul li.lhd span:nth-child(3){text-align:left;padding-left:6px}
+.lul li.lhd .ms{display:block;width:auto}
+.lul li.lhd span{white-space:nowrap}
+@media (max-width:519px){.lul li.lhd .ms{display:none}}
+.lus{display:grid;gap:10px;margin-top:12px;font-size:14px}
+@media (min-width:720px){.lus{grid-template-columns:1fr 1fr}}
+.lus h4{margin:0 0 2px;font-size:13px;color:var(--mute)}
+.lus p{margin:0}.lus small{color:var(--mute)}.lus span{font-size:11px;color:var(--mute);margin-right:3px}
 footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:30;max-width:92vw}
 </style>
@@ -252,7 +292,8 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
     <label><input type="radio" name="way" value="guest"><span><b>オンラインの部屋に参加する</b>ホストから聞いた部屋番号を入れる</span></label>
    </fieldset>
    <div id="guestBox" style="display:none">
-    <div class="code"><input id="codeIn" maxlength="8" autocomplete="off" autocapitalize="off" placeholder="部屋番号" aria-label="部屋番号"><button id="btnJoin">部屋に入る</button></div>
+    <label class="field"><span>あなたの名前</span><input id="myName" maxlength="12" autocomplete="nickname" placeholder="例：ゆさ"></label>
+    <div class="code"><input id="codeIn" maxlength="8" autocomplete="off" autocapitalize="off" inputmode="latin" placeholder="部屋番号" aria-label="部屋番号"><button id="btnJoin">部屋に入る</button></div>
     <p class="hint">ブラウザ同士を直接つなぐ方式です。会社や学校のWi-Fiなど、回線によってはつながらないことがあります。そのときは別の回線（スマホのテザリングなど）で試してください。</p>
     <div id="joinMsg"></div>
    </div>
@@ -266,10 +307,12 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
       <label><input type="radio" name="mode" value="free"><span><b>フリー</b>ポジションばらばらの候補から指名して、自分のチームのどこに置くか決める</span></label>
      </div>
     </fieldset>
-    <div class="rl"><span class="lg">参加人数</span><div class="seg" id="segN"></div><div class="sub names" id="names"></div></div>
-    <div class="rl" id="hostBox" style="display:none"><span class="lg">あなたは</span><div class="seg" id="segH"></div><p class="sub hint">ホストとして指名するプレイヤーを選んでください。ほかの席は参加した人が使います</p></div>
+    <div class="rl"><span class="lg">参加人数</span><div class="seg" id="segN"></div><div class="sub seg" id="segN2" style="display:none"></div><div class="sub names" id="names"></div><p class="sub hint" id="nHint"></p></div>
+    <div class="rl" id="hostBox" style="display:none"><span class="lg">ホストは</span><div class="seg" id="segHP"></div><p class="sub hint">「進行役だけ」にすると、あなたは指名せずに進行と確定だけを行います</p>
+     <label class="sub field" id="hostNameRow"><span>あなたの名前</span><input id="hostName" maxlength="12" autocomplete="nickname" placeholder="例：ゆさ"></label></div>
     <div class="rl"><span class="lg">毎巡の候補</span><div class="seg" id="segC"></div><p class="sub hint">参加人数より少なくはできません</p></div>
     <div class="rl"><span class="lg">控え野手</span><div class="seg" id="segB"></div><p class="sub hint">スタメン9人のあとに、守備位置自由の控え野手を指名します</p></div>
+    <div class="rl"><span class="lg">先発投手</span><div class="seg" id="segSP"></div><p class="sub hint">2人以上にすると「先発投手①②…」として先発を続けて指名します</p></div>
     <div class="rl"><span class="lg">対象の球団</span><div class="seg" id="segL"></div></div>
     <div class="rl"><span class="lg">選手の強さ</span><div class="seg" id="segS"></div>
      <div class="sub" id="topBox" style="display:none"><input type="range" id="topR" min="10" max="90" step="10" value="50" aria-label="上位何％まで"><p class="hint" id="topHint"></p></div></div>
@@ -318,6 +361,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 <section id="rosters" class="wrap" style="display:none">
   <h2 id="rosTitle">指名ボード</h2>
   <div id="rg"></div>
+  <div id="luBox" style="display:none"><h2 class="luT">オーダーを組む</h2><div class="lu" id="lu"></div></div>
   <div class="done-acts" id="doneActs"></div>
   <p class="note" id="saveNote"></p>
 </section>
@@ -355,7 +399,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const grade=v=>v>=90?'S':v>=80?'A':v>=70?'B':v>=60?'C':v>=50?'D':v>=40?'E':v>=20?'F':'G';
 const decSp=s=>[...s].map(c=>SPN[A36.indexOf(c)]).filter(Boolean);
 const decAll=s=>{const o=[];for(let i=0;i+1<s.length;i+=2){const v=SPD[A36.indexOf(s[i])*62+A36.indexOf(s[i+1])];if(v){const neg=v[0]==='-';const n=neg?v.slice(1):v;o.push({n,bad:neg||/.[ＥＦＧ]$/.test(n)});}}return o;};
-const COLORS=[0,1,2,3,4,5,6,7].map(i=>'var(--c'+i+')');
+const MAXN=16;const COLORS=[...Array(MAXN).keys()].map(i=>'var(--c'+i+')');
 const DPOS=['投','捕','一','二','三','遊','外'];
 
 const ALL=[],KEYID={};
@@ -363,6 +407,7 @@ DATA.B.forEach((r,i)=>{const [n,t,ps,traj,m,p,s,a,d,c,sp]=r;const dfs=DATA.DF[i]
   const x={id:ALL.length,type:'B',n,t,ps,traj,m,p,s,a,d,c,df,sp:decSp(sp),all:decAll(DATA.SPB[i]||'')};ALL.push(x);KEYID['B:'+n+':'+t]=x.id;});
 DATA.P.forEach((r,i)=>{const [n,t,v,c,st,pt,role,sp]=r;const pitches=[];for(let j=0;j+2<pt.length+1;j+=3){const nm=PN[A36.indexOf(pt[j])];if(nm)pitches.push({n:nm,a:+pt[j+1],k:+pt[j+2]});}
   const x={id:ALL.length,type:'P',n,t,v,c,st,pitches,role,sp:decSp(sp),all:decAll(DATA.SPP[i]||'')};ALL.push(x);KEYID['P:'+n+':'+t]=x.id;});
+ALL.forEach(x=>{if(x.type!=='B')return;const main=x.ps[0];x.ps=main+['捕','一','二','三','遊','外'].filter(c=>c!==main&&x.df[DPOS.indexOf(c)]!=null).join('');});
 const P=k=>typeof k==='number'?ALL[k]:(k!=null&&KEYID[k]!=null?ALL[KEYID[k]]:null);
 
 /* ================= 評価（候補の強さをそろえる目安） ================= */
@@ -415,11 +460,13 @@ const BASE=[
 const MARU='①②③④⑤';
 const BENCH=n=>Array.from({length:n},(_,i)=>({k:'控え'+(i+1),label:'控え野手'+MARU[i],bench:true}));
 /* 控え野手は野手の後ろ・投手の前に入れる。bench<0 は昔のフリーモード（控え1枠・誰でも可） */
-function slotsOf(mode,bench){bench=bench??0;
+function slotsOf(mode,bench,sp){bench=bench??0;sp=Math.max(1,Math.min(3,sp??1));
   if(bench<0)return [...BASE,{k:'控え',label:'控え',any:true}];
-  return [...BASE.slice(0,9),...BENCH(Math.min(5,bench)),...BASE.slice(9)];}
+  const SP=sp===1?[BASE[9]]:Array.from({length:sp},(_,i)=>({k:'先発'+(i+1),label:'先発投手'+MARU[i],role:'先'}));
+  return [...BASE.slice(0,9),...BENCH(Math.min(5,bench)),...SP,...BASE.slice(10)];}
 const benchOf=d=>d&&d.cfg&&d.cfg.bench!=null?d.cfg.bench:((d&&d.mode)==='free'?-1:0);
-const SLd=d=>slotsOf(d.mode||'pos',benchOf(d));
+const spOf=d=>d&&d.cfg&&d.cfg.sp||1;
+const SLd=d=>slotsOf(d.mode||'pos',benchOf(d),spOf(d));
 const isOF=p=>['左','中','右'].includes(p);
 const posChar=p=>isOF(p)?'外':p;
 function eligible(x,slot,mode,mainOnly){
@@ -432,13 +479,13 @@ const score=(x,slot)=>slot.role?pScore(x,slot.role):(slot.any||slot.bench)?x.bes
 const inLeague=(x,lg)=>lg==='all'||(lg==='se'?x.t<6:x.t>=6);
 
 /* ================= 状態 ================= */
-const CFG={way:'local',mode:'pos',n:2,cand:5,league:'all',strength:'all',top:50,mainOnly:true,names:['','','','','','','',''],bench:0,hostSeat:0};
+const CFG={way:'local',mode:'pos',n:2,cand:5,league:'all',strength:'all',top:50,mainOnly:true,names:Array(MAXN).fill(''),bench:0,sp:1,hostName:'',hostPlays:true,more:false};
 let S=null,showSc=false;
 const nSlots=()=>SLd(S).length;
-const nm=i=>(S.names[i]||'プレイヤー'+(i+1));
-function blank(){const n=CFG.n,L=slotsOf(CFG.mode,CFG.bench).length;
-  return {id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v:0,mode:CFG.mode,n,names:Array.from({length:n},(_,i)=>CFG.names[i].trim()||'プレイヤー'+(i+1)),
-    cfg:{cand:Math.max(CFG.cand,n),league:CFG.league,top:CFG.strength==='all'?100:CFG.top,mainOnly:CFG.mainOnly,bench:CFG.bench},
+const nm=i=>(S.names[i]||(NET.role!=='local'?'参加待ち'+(i+1):'プレイヤー'+(i+1)));
+function blank(){const n=CFG.n,L=slotsOf(CFG.mode,CFG.bench,CFG.sp).length;const online=CFG.way==='host';
+  return {id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v:0,mode:CFG.mode,n,names:Array.from({length:n},(_,i)=>online?(i===0&&CFG.hostPlays?(CFG.hostName.trim()||'ホスト'):''):(CFG.names[i].trim()||'プレイヤー'+(i+1))),
+    cfg:{cand:Math.max(CFG.cand,n),league:CFG.league,top:CFG.strength==='all'?100:CFG.top,mainOnly:CFG.mainOnly,bench:CFG.bench,sp:CFG.sp},
     created:Date.now(),updated:Date.now(),round:0,stamp:1,cands:[],sel:Array(n).fill(null),won:Array(n).fill(null),phase:'pick',queue:[],lot:null,lots:[],asg:Array(n).fill(null),
     picks:Array.from({length:n},()=>Array(L).fill(null)),log:[]};}
 const drafted=()=>{const s=new Set();S.picks.forEach(a=>a.forEach(k=>{if(k!=null)s.add(k)}));S.won.forEach(k=>{if(k!=null)s.add(k)});return s;};
@@ -480,6 +527,16 @@ function genFree(extraFor){
   const out=[];for(let i=0;i<S.n;i++){const c=ALL.filter(x=>inLeague(x,league)&&!used.has(x.id)&&!out.includes(x.id)&&canPlace(i,x));if(c.length)out.push(pick1(c).id);}
   return out;}
 const gen=()=>S.mode==='free'?genFree():genPos();
+/* 置ける候補がない人のための追加候補：いま出ている候補の強さ（グループ内の順位%）から10%下の選手を出す */
+function rankMap(){const used=drafted();const M={};
+  if(S.mode==='free'){const BK={};ALL.filter(x=>inLeague(x,S.cfg.league)).forEach(x=>(BK[bucketOf(x)]=BK[bucketOf(x)]||[]).push(x));
+    Object.values(BK).forEach(a=>{a.sort((p,q)=>q.best-p.best);a.forEach((x,i)=>M[x.id]=a.length>1?i/(a.length-1):0);});}
+  else{const slot=SLd(S)[S.round];const a=ALL.filter(x=>inLeague(x,S.cfg.league)&&eligible(x,slot,'pos',false)).sort((p,q)=>score(q,slot)-score(p,slot));a.forEach((x,i)=>M[x.id]=a.length>1?i/(a.length-1):0);}
+  return M;}
+function extraCand(i){const used=drafted();const M=rankMap();
+  const cur=S.cands.map(id=>M[id]).filter(v=>v!=null);const level=cur.length?cur.reduce((a,b)=>a+b,0)/cur.length:.5;const target=Math.min(1,level+.1);
+  const c=ALL.filter(x=>M[x.id]!=null&&inLeague(x,S.cfg.league)&&!used.has(x.id)&&!S.cands.includes(x.id)&&canPlace(i,x)&&(S.mode==='free'||eligible(x,SLd(S)[S.round],'pos',false)));
+  if(!c.length)return null;c.sort((a,b)=>Math.abs(M[a.id]-target)-Math.abs(M[b.id]-target));return pick1(c.slice(0,3)).id;}
 
 /* ================= 保存 ================= */
 const LK='pwdraft.current.v2',HK='pwdraft.history';
@@ -498,7 +555,7 @@ function note(t){$('saveNote').textContent=t;}
 const NET={role:'local',peer:null,conns:[],conn:null,code:'',seat:null,me:null,owners:{},lastLot:null,timer:null,mySel:null,myAsg:null};
 const stampOf=()=>S.round+':'+S.stamp;
 const PID=c=>'pwdraft26-'+c;
-function pack(){return {v:++S.v,id:S.id,mode:S.mode,n:S.n,names:S.names,cfg:S.cfg,round:S.round,stamp:S.stamp,cands:S.cands,sel:S.sel,won:S.won,phase:S.phase,lot:S.lot,rev:S.rev,asg:S.asg,picks:S.picks,owners:NET.owners};}
+function pack(){return {v:++S.v,id:S.id,mode:S.mode,n:S.n,names:S.names,cfg:S.cfg,round:S.round,stamp:S.stamp,cands:S.cands,sel:S.sel,won:S.won,phase:S.phase,lot:S.lot,rev:S.rev,asg:S.asg,picks:S.picks,lu:S.lu||[],owners:NET.owners};}
 function emitState(){if(NET.role!=='host'||!S)return;const m={t:'state',d:pack()};NET.conns.forEach(c=>{if(c.open)try{c.send(m)}catch(e){}});}
 function changed(){if(NET.role==='host')emitState();}
 function hostRoom(retry=0){
@@ -518,12 +575,17 @@ function onGuestMsg(conn,m){
   if(!m||typeof m!=='object'||!S)return;let dirty=false;const who=conn.peer;
   const seatOf=()=>{for(const k in NET.owners)if(NET.owners[k]===who)return +k;return null;};
   if(m.t==='hello'){emitState();return;}
-  if(m.t==='seat'){const seat=m.seat;if(!Number.isInteger(seat)||seat<0||seat>=S.n)return;
-    if(NET.owners[seat]!=null&&NET.owners[seat]!==who){emitState();return;}
-    for(const k in NET.owners)if(NET.owners[k]===who)delete NET.owners[k];NET.owners[seat]=who;dirty=true;}
+  if(m.t==='join'){const name=String(m.name||'').replace(/\s+/g,' ').trim().slice(0,12);if(!name){return;}
+    if(seatOf()!=null){emitState();return;}
+    const free=[...Array(S.n).keys()].filter(i=>NET.owners[i]==null&&!(NET.hostSeat===i));
+    /* 同じ名前で前に入っていた席があれば、そこに戻す（接続が切れた人の再参加） */
+    let seat=free.find(i=>S.names[i]===name);if(seat==null)seat=free.find(i=>!S.names[i]);
+    if(seat==null){try{conn.send({t:'full'})}catch(e){}return;}
+    NET.owners[seat]=who;S.names[seat]=name;dirty=true;}
   const seat=seatOf();
   if(m.t==='sel'&&seat!=null&&m.st===stampOf()&&(S.phase==='pick'||S.phase==='repick')&&S.won[seat]==null){const v=m.sel;
     if(v==null){S.sel[seat]=null;dirty=true;}else if(S.cands.includes(v)&&!S.won.includes(v)&&canPlace(seat,ALL[v])){S.sel[seat]=v;dirty=true;}}
+  if(m.t==='lu'&&seat!=null&&S.round>=nSlots()&&validLU(S,seat,m.lu)){S.lu=S.lu||[];S.lu[seat]=m.lu;persist();dirty=true;}
   if(m.t==='asg'&&seat!=null&&m.st===stampOf()&&S.phase==='assign'){const x=ALL[S.won[seat]];if(openSlots(seat,x).some(o=>o.r===m.asg)){S.asg[seat]=m.asg;dirty=true;}}
   if(dirty){lsSet(LK,S);render();emitState();}}
 function joinRoom(code){
@@ -534,17 +596,17 @@ function joinRoom(code){
   const to=setTimeout(()=>{if(!NET.conn||!NET.conn.open)fail('部屋につながりませんでした。部屋番号が合っているか、ホストの画面が開いたままか確認してください。回線によってはつながらないことがあります（会社や学校のWi-Fiなど）。');},12000);
   peer.on('error',e=>{if(e.type==='peer-unavailable')fail('その部屋番号の部屋が見つかりませんでした。');else fail('接続でエラーが起きました（'+e.type+'）');});
   peer.on('open',id=>{NET.me=id;const conn=peer.connect(PID(code),{reliable:true});NET.conn=conn;
-    conn.on('open',()=>{clearTimeout(to);NET.role='guest';NET.code=code;conn.send({t:'hello'});msg.innerHTML='<p class="hint">部屋に入りました。ホストの画面が始まるのを待っています…</p>';showNet();});
-    conn.on('data',m=>{if(!m||m.t!=='state')return;const d=m.d;if(!d||typeof d!=='object')return;
+    conn.on('open',()=>{clearTimeout(to);NET.role='guest';NET.code=code;conn.send({t:'join',name:NET.myName});msg.innerHTML='<p class="hint">部屋に入りました。ホストの画面が始まるのを待っています…</p>';showNet();});
+    conn.on('data',m=>{if(m&&m.t==='full'){fail('この部屋は満員です。ホストに参加人数を増やしてもらってください。');leaveNet();return;}if(!m||m.t!=='state')return;const d=m.d;if(!d||typeof d!=='object')return;
       if(S&&S.id===d.id&&d.v<=S.v)return;
       const prevStamp=S?stampOf():null;S=Object.assign(S&&S.id===d.id?S:{log:[]},d);NET.owners=d.owners||{};
-      if(NET.seat!=null&&NET.owners[NET.seat]!==NET.me&&NET.owners[NET.seat]!=null)NET.seat=null;
+      NET.seat=null;for(const k in NET.owners)if(NET.owners[k]===NET.me)NET.seat=+k;
       if(stampOf()!==prevStamp){NET.mySel=null;NET.myAsg=null;}
       showView('draft');render();maybeReveal();maybeLottery();});
     conn.on('close',()=>{toast('ホストとの接続が切れました');});});}
 function sendGuest(m){if(NET.role==='guest'&&NET.conn&&NET.conn.open)try{NET.conn.send(Object.assign({st:S?stampOf():null},m))}catch(e){}}
 function sendPresence(){sendGuest({t:'sel',sel:NET.mySel});if(NET.myAsg!=null)sendGuest({t:'asg',asg:NET.myAsg});}
-function leaveNet(){try{NET.peer&&NET.peer.destroy();}catch(e){}clearInterval(NET.timer);NET.peer=null;NET.conn=null;NET.conns=[];NET.owners={};NET.role='local';NET.seat=null;showNet();}
+function leaveNet(){try{NET.peer&&NET.peer.destroy();}catch(e){}clearInterval(NET.timer);NET.peer=null;NET.conn=null;NET.conns=[];NET.owners={};NET.role='local';NET.seat=null;NET.hostSeat=null;showNet();}
 function showNet(){const el=$('net');if(NET.role==='host'&&NET.peer){el.style.display='inline-block';el.textContent='部屋番号 '+NET.code+'（ホスト）';}
   else if(NET.role==='guest'){el.style.display='inline-block';el.textContent='部屋 '+NET.code+(NET.seat!=null&&S?'・'+nm(NET.seat):'');}else el.style.display='none';}
 const HOSTID='@host';
@@ -567,7 +629,9 @@ function activeSeat(){
   if(NET.role==='guest')return NET.seat;
   const c=myTurnSeats();if(!c.length)return null;
   if(ACT!=null&&c.includes(ACT))return ACT;
-  const mine=c.find(isMe);ACT=(mine!=null&&selOf(mine)==null)?mine:(c.find(i=>selOf(i)==null)??mine??c[0]);return ACT;}
+  const mine=c.find(isMe);
+  if(NET.role==='host'){ACT=mine??null;return ACT;}  /* ホストは自分の席だけ。未参加の人の分は名前を押したときだけ代わりに指名する */
+  ACT=c.find(i=>selOf(i)==null)??c[0];return ACT;}
 function advanceActive(){if(NET.role==='host')return;const c=myTurnSeats();if(!c.length)return;const cur=c.indexOf(ACT);
   for(let k=1;k<=c.length;k++){const i=c[(cur+k)%c.length];if(selOf(i)==null){ACT=i;return;}}}
 
@@ -608,7 +672,9 @@ function render0(){
   $('steps').innerHTML=SL.map((s,i)=>`<span class="${i<S.round?'done':i===S.round?'now':''}">${free?(i+1):esc(s.k.replace(/控え(\d)/,'控$1'))}</span>`).join('');
   const nowStep=$('steps').querySelector('.now');if(nowStep)$('steps').scrollLeft=nowStep.offsetLeft-$('steps').clientWidth/2;
   if(guest&&NET.seat==null){
-    $('rTitle').innerHTML='どのプレイヤーとして参加する？';$('hint').textContent='自分の名前を選んでください。ほかの人が選んだ名前は選べません。';
+    $('rTitle').innerHTML='参加しています…';$('hint').textContent='ホストの画面であなたの席を用意しています。少し待っても変わらないときは、部屋番号を確かめて入り直してください。';$('cands').className='seatpick';$('cands').innerHTML='';
+    $('tools').style.display='none';$('bar').innerHTML=`<div class="bt"><b>部屋 ${esc(NET.code)}</b><span>参加中</span></div>`;renderRosters(S,$('rg'));return;}
+  if(false){
     $('cands').className='seatpick';
     $('cands').innerHTML=[...Array(S.n).keys()].map(i=>`<button data-seat="${i}" style="--pc:${COLORS[i]}" ${NET.owners[i]!=null?'disabled':''}>${esc(nm(i))}${NET.owners[i]!=null?'<small>'+(NET.owners[i]===HOSTID?'ホスト':'参加中')+'</small>':''}</button>`).join('');
     $('tools').style.display='none';$('bar').innerHTML=`<div class="bt"><b>部屋 ${esc(NET.code)}</b><span>名前を選んでください</span></div>`;
@@ -622,7 +688,7 @@ function render0(){
     const a=activeSeat();
     let hint='';
     if(S.phase==='pick'||S.phase==='repick'){
-      if(a==null)hint=guest?'獲得が決まりました。ほかの人の指名を待っています。':'この端末で指名する人はいません。みんなの指名を待っています。';
+      if(a==null)hint=guest?'獲得が決まりました。ほかの人の指名を待っています。':NET.role==='host'?(NET.hostSeat==null?'あなたは進行役です。':'あなたの指名は決まっています。')+'全員の指名がそろったら「指名を確定」を押してください。'+(myTurnSeats().length?'まだ参加していない人の分は、上の名前を押すと代わりに指名できます。':''):'この端末で指名する人はいません。みんなの指名を待っています。';
       else hint=(S.phase==='repick'?'抽選に外れたので、残りの候補から選び直してください。':'')+(guest?'指名したい選手の「この選手を指名」を押してください。':NET.role==='host'?(isMe(a)?`あなた（${nm(a)}）の指名です。指名したい選手を押してください。`:`まだ参加していない${nm(a)}の分を、代わりに指名しています。`)+(myTurnSeats().some(i=>!isMe(i))?'まだ参加していない人の分は、上の名前を押すと代わりに指名できます。':''):`${nm(a)}の番です。指名したい選手を押してください。ほかの人の番にするときは、上の名前を押します。`);}
     else if(S.phase==='assign')hint='獲得した選手を、自分のチームのどの枠に置くか決めてください。';
     else if(S.phase==='lottery')hint='抽選中です。';else if(S.phase==='reveal')hint='指名結果を発表しています。';
@@ -634,15 +700,16 @@ function render0(){
         return `<div class="as" style="--pc:${COLORS[i]}"><p><b>${esc(nm(i))}</b>　${esc(x.n)}<small>${esc(TEAMS[x.t])}</small></p><div class="slots">${btns}</div></div>`}).join('');}
     else{$('cands').className='cands'+(showSc?' showsc':'');$('cands').innerHTML=S.cands.map(card).join('');}
     let bar='';const ids=[...Array(S.n).keys()];
-    const head=`<div class="bt"><b>第${S.round+1}巡</b><span>${esc(slotName)}</span><em>${S.round+1}/${N}</em></div>`;
+    const doneN=ids.filter(i=>S.won[i]!=null||selOf(i)!=null).length;
+    const head=`<div class="bt"><b>第${S.round+1}巡</b><span>${esc(slotName)}</span><em>${S.round+1}/${N}${S.n>6&&(S.phase==='pick'||S.phase==='repick')?'・済'+doneN+'/'+S.n:''}</em></div>`;
     if(S.phase==='pick'||S.phase==='repick'){
-      const chips=ids.map(i=>{const w=S.won[i],s=selOf(i);return chip(i,w!=null?'won':s!=null?'done':'now',w!=null?'獲得：'+ALL[w].n:s!=null?'選択完了':'選択中');}).join('');
+      const chips=ids.map(i=>{const w=S.won[i],s=selOf(i);return chip(i,w!=null?'won':s!=null?'done':'now',w!=null?(S.n>6?'獲得':'獲得：'+ALL[w].n):s!=null?'選択完了':'選択中');}).join('');
       const ready=ids.filter(i=>S.won[i]==null).every(i=>S.sel[i]!=null);
       const left=ids.filter(i=>S.won[i]==null&&S.sel[i]==null).length;
-      bar=`${head}<div class="chips">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?'指名を確定':'あと'+left+'人'}</button>`}</div>`;}
+      bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?'指名を確定':'あと'+left+'人'}</button>`}</div>`;}
     else if(S.phase==='assign'){
       const chips=ids.map(i=>{const r=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];return chip(i,r!=null?'done':'now',r!=null?SL[r].label:'配置中');}).join('');
-      bar=`${head}<div class="chips">${chips}</div><div class="go">${guest?'<p>全員が置いたら、ホストが進めます</p>':`<button id="btnPlace" ${S.asg.every(v=>v!=null)?'':'disabled'}>配置して次へ</button>`}</div>`;}
+      bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?'<p>全員が置いたら、ホストが進めます</p>':`<button id="btnPlace" ${S.asg.every(v=>v!=null)?'':'disabled'}>配置して次へ</button>`}</div>`;}
     else bar=`${head}<div class="go"><p>${S.phase==='lottery'?'抽選中…':'指名結果を発表中…'}</p></div>`;
     $('bar').innerHTML=bar;
     $('btnReroll').disabled=!(S.phase==='pick'&&S.sel.every(v=>v==null)&&S.won.every(v=>v==null));
@@ -650,6 +717,7 @@ function render0(){
   }else $('bar').innerHTML='';
   renderRosters(S,$('rg'));
   $('rosTitle').textContent=S.round>=N?'ドラフト完了！指名ボード':'指名ボード';
+  $('luBox').style.display=S.round>=N?'':'none';if(S.round>=N)renderLineup(S,$('lu'),true);
   $('doneActs').innerHTML=guest?'':`<button data-csv="cur">CSVで保存</button><button data-copy="cur">表をコピー</button>`;
   showNet();}
 function fitBar(){const b=$('bar');const on=!!S&&b.innerHTML!=='';document.body.style.paddingTop=on?b.offsetHeight+'px':'';}
@@ -665,23 +733,82 @@ function renderRosters(d,el){
 function renderSetup(){
   document.querySelectorAll('[name=way]').forEach(r=>r.checked=r.value===CFG.way);
   document.querySelectorAll('[name=mode]').forEach(r=>r.checked=r.value===CFG.mode);
+  const host=CFG.way==='host';
   $('guestBox').style.display=CFG.way==='guest'?'':'none';$('ruleBox').style.display=CFG.way==='guest'?'none':'';
+  if(CFG.way==='guest'&&!$('myName').value){try{$('myName').value=localStorage.getItem('pwdraft.myname')||''}catch(e){}}
   const seg=(id,vals,cur,lab)=>$(id).innerHTML=vals.map(v=>`<button data-set="${id}" data-v="${v}" class="${String(v)===String(cur)?'on':''}" aria-pressed="${String(v)===String(cur)}">${lab(v)}</button>`).join('');
+  if(CFG.n>8)CFG.more=true;
   seg('segN',[2,3,4,5,6,7,8],CFG.n,v=>v);
+  $('segN').insertAdjacentHTML('beforeend',`<button data-more="1" class="${CFG.n>8?'on':''} more" aria-expanded="${CFG.more}">${CFG.n>8?CFG.n:'9〜'}</button>`);
+  $('segN2').style.display=CFG.more?'':'none';
+  seg('segN2',[9,10,11,12,13,14,15,16],CFG.n,v=>v);
   if(CFG.cand<CFG.n)CFG.cand=CFG.n;
-  seg('segC',[4,5,6,7,8].filter(v=>v>=CFG.n),CFG.cand,v=>v);
+  const cv=CFG.n<=8?[4,5,6,7,8].filter(v=>v>=CFG.n):[...Array(17-CFG.n).keys()].map(k=>CFG.n+k).filter((v,i,arr)=>arr.length<=8||i%2===0||v===16);
+  if(!cv.includes(CFG.cand))CFG.cand=cv[0];
+  seg('segC',cv,CFG.cand,v=>v);
   seg('segB',[0,1,2,3,4,5],CFG.bench,v=>v?v+'人':'なし');
-  if(CFG.hostSeat>=CFG.n)CFG.hostSeat=0;$('hostBox').style.display=CFG.way==='host'?'':'none';
-  seg('segH',[...Array(CFG.n).keys()],CFG.hostSeat,v=>esc((CFG.names[v]||'').trim()||'プレイヤー'+(v+1)));
+  seg('segSP',[1,2,3],CFG.sp,v=>v+'人');
   seg('segL',['all','se','pa'],CFG.league,v=>({all:'12球団',se:'セのみ',pa:'パのみ'}[v]));
   seg('segS',['all','top'],CFG.strength,v=>v==='all'?'全選手':'強い選手だけ');
+  seg('segHP',['play','mc'],CFG.hostPlays?'play':'mc',v=>v==='play'?'自分も指名する':'進行役だけ');
   $('topBox').style.display=CFG.strength==='top'?'':'none';$('topR').value=CFG.top;$('topHint').textContent=`守備位置ごとの評価で上位${CFG.top}%の選手だけを出します`;
   $('mainLbl').style.display=CFG.mode==='pos'?'flex':'none';$('mainOnly').checked=CFG.mainOnly;
-  const nb=$('names');const cur=[...nb.querySelectorAll('input')].map(i=>i.value);if(cur.length)cur.forEach((v,i)=>CFG.names[i]=v);
-  nb.innerHTML=[...Array(CFG.n).keys()].map(i=>`<label style="--pc:${COLORS[i]}"><span></span><input id="nm${i}" maxlength="12" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}の名前" value="${esc(CFG.names[i]||'')}"></label>`).join('');
-  const L=slotsOf(CFG.mode,CFG.bench).length;
-  $('sumLine').textContent=`${CFG.n}人で${L}${CFG.mode==='free'?'人ずつ':'巡'}・毎巡${Math.max(CFG.cand,CFG.n)}人から指名${CFG.bench?'・控え野手'+CFG.bench+'人':''}`;
-  $('btnStart').textContent=CFG.way==='host'?'部屋を作ってドラフト開始':'ドラフト開始';}
+  $('hostBox').style.display=host?'':'none';$('hostNameRow').style.display=host&&CFG.hostPlays?'':'none';
+  if($('hostName').value!==CFG.hostName&&document.activeElement!==$('hostName'))$('hostName').value=CFG.hostName;
+  const nb=$('names');nb.style.display=host?'none':'';
+  nb.innerHTML=host?'':[...Array(CFG.n).keys()].map(i=>`<label style="--pc:${COLORS[i]}"><span></span><input id="nm${i}" maxlength="12" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}の名前" value="${esc(CFG.names[i]||'')}"></label>`).join('');
+  $('nHint').textContent=host?`名前は、参加した人がそれぞれ入力します。${CFG.hostPlays?'あなたを含めて':'あなた（進行役）以外に'}${CFG.n}人が参加できます。`:'';
+  const L=slotsOf(CFG.mode,CFG.bench,CFG.sp).length;
+  $('sumLine').textContent=`${CFG.n}人で${L}${CFG.mode==='free'?'人ずつ':'巡'}・毎巡${Math.max(CFG.cand,CFG.n)}人から指名${CFG.bench?'・控え野手'+CFG.bench+'人':''}${CFG.sp>1?'・先発'+CFG.sp+'人':''}`;
+  $('btnStart').textContent=host?'部屋を作ってドラフト開始':'ドラフト開始';}
+
+/* ================= ドラフト後のオーダー（守備位置と打順） ================= */
+const LPOS=['捕','一','二','三','遊','左','中','右','DH'];
+let LUT=null; /* いま開いているチーム */
+function teamOf(d,i){const SL=SLd(d);const bat=[],pit=[];
+  d.picks[i].forEach((id,r)=>{const x=P(id);if(!x)return;(x.type==='B'?bat:pit).push({id:x.id,slot:SL[r]});});return {bat,pit};}
+const batV=x=>x.p+.8*x.m;
+function recOrder(rows){/* rows:[{id,pos}] → おすすめの打順に並べ替え */
+  const xs=rows.map(r=>({...r,x:ALL[r.id]})).sort((a,b)=>batV(b.x)-batV(a.x));
+  const top3=xs.slice(0,3),rest=xs.slice(3);
+  rest.sort((a,b)=>(b.x.m*.6+b.x.s)-(a.x.m*.6+a.x.s));const lead=rest.shift();
+  rest.sort((a,b)=>(b.x.m+.5*b.x.s)-(a.x.m+.5*a.x.s));const two=rest.shift();
+  rest.sort((a,b)=>batV(b.x)-batV(a.x));
+  const o=[lead,two,top3[1],top3[0],top3[2],...rest].filter(Boolean);return o.map(r=>({id:r.id,pos:r.pos}));}
+function defaultLU(d,i){const {bat}=teamOf(d,i);const used=new Set();const rows=[];
+  LPOS.forEach(p=>{const f=bat.find(b=>!used.has(b.id)&&b.slot.pos===p);if(f){used.add(f.id);rows.push({id:f.id,pos:p});}});
+  /* フリーモードなどで空いた守備位置は、その位置を守れる控えから埋める */
+  LPOS.filter(p=>!rows.some(r=>r.pos===p)).forEach(p=>{const c=bat.filter(b=>!used.has(b.id)).sort((a,b)=>(lDef(ALL[b.id],p)??-1)-(lDef(ALL[a.id],p)??-1))[0];if(c){used.add(c.id);rows.push({id:c.id,pos:p});}});
+  return recOrder(rows);}
+function lDef(x,pos){if(pos==='DH')return null;const c=pos==='左'||pos==='中'||pos==='右'?'外':pos;return x.df[DPOS.indexOf(c)];}
+function getLU(d,i){d.lu=d.lu||[];const v=d.lu[i];if(v&&Array.isArray(v)&&v.length)return v;return defaultLU(d,i);}
+function validLU(d,i,lu){const {bat}=teamOf(d,i);const ids=new Set(bat.map(b=>b.id));
+  return Array.isArray(lu)&&lu.length===Math.min(9,bat.length)&&lu.every(r=>r&&ids.has(r.id)&&LPOS.includes(r.pos))&&new Set(lu.map(r=>r.id)).size===lu.length&&new Set(lu.map(r=>r.pos)).size===lu.length;}
+const canEditLU=i=>NET.role==='local'||iControl(i)||(NET.role==='guest'&&NET.seat===i);
+function setLU(i,lu){if(!validLU(S,i,lu))return;
+  if(NET.role==='guest'){S.lu=S.lu||[];S.lu[i]=lu;sendGuest({t:'lu',lu});render();return;}
+  S.lu=S.lu||[];S.lu[i]=lu;persist();render();changed();}
+function renderLineup(d,el,editable){
+  const n=d.picks.length;if(LUT==null||LUT>=n)LUT=NET.role==='guest'&&NET.seat!=null?NET.seat:(NET.role==='host'&&NET.hostSeat!=null?NET.hostSeat:0);
+  const i=LUT;const lu=getLU(d,i);const {bat,pit}=teamOf(d,i);const ed=editable&&canEditLU(i);
+  const bench=bat.filter(b=>!lu.some(r=>r.id===b.id));
+  const tabs=`<div class="lut" role="tablist">${d.picks.map((_,k)=>`<button role="tab" aria-selected="${k===i}" class="${k===i?'on':''}" data-lut="${k}" style="--pc:${COLORS[k]}">${esc(d.names[k]||'プレイヤー'+(k+1))}</button>`).join('')}</div>`;
+  const pOpt=(cur,x)=>LPOS.map(p=>{const v=lDef(x,p);return `<option value="${p}" ${p===cur?'selected':''}>${p}${p==='DH'?'':v==null?' ×':' '+grade(v)+v}</option>`}).join('');
+  const xOpt=cur=>bat.map(b=>{const x=ALL[b.id];return `<option value="${x.id}" ${x.id===cur?'selected':''}>${esc(x.n)}${lu.some(r=>r.id===x.id)?'':'（控え）'}</option>`}).join('');
+  const rows=lu.map((r,k)=>{const x=ALL[r.id];const v=lDef(x,r.pos);
+    const dcell=r.pos==='DH'?'<span class="dh">DH</span>':v==null?'<span class="ng">適性なし</span>':`<b class="g${grade(v)}">${grade(v)}<small>${v}</small></b>`;
+    return ed?`<li><span class="no">${k+1}</span><select data-lu="${i}" data-row="${k}" data-f="pos" aria-label="${k+1}番の守備位置">${pOpt(r.pos,x)}</select><select data-lu="${i}" data-row="${k}" data-f="id" aria-label="${k+1}番の選手">${xOpt(r.id)}</select><span class="dv">${dcell}</span><span class="ms"><b class="g${grade(x.m)}">${grade(x.m)}</b><b class="g${grade(x.p)}">${grade(x.p)}</b><b class="g${grade(x.s)}">${grade(x.s)}</b></span></li>`
+      :`<li><span class="no">${k+1}</span><span class="ps">${r.pos}</span><span class="nmv">${esc(x.n)}<small>${esc(TEAMS[x.t])}</small></span><span class="dv">${dcell}</span><span class="ms"><b class="g${grade(x.m)}">${grade(x.m)}</b><b class="g${grade(x.p)}">${grade(x.p)}</b><b class="g${grade(x.s)}">${grade(x.s)}</b></span></li>`;}).join('');
+  el.innerHTML=`${tabs}<div class="lub" style="--pc:${COLORS[i]}">
+    <div class="luh"><h3>${esc(d.names[i]||'プレイヤー'+(i+1))}のオーダー</h3>${ed?`<div class="lua"><button data-lurec="${i}">おすすめの打順にする</button><button data-lureset="${i}">ドラフトの並びに戻す</button></div>`:''}</div>
+    ${ed?'<p class="hint">守備位置や選手を選ぶと、同じ位置・同じ選手の行と入れ替わります。控えの選手を選ぶと、その行の選手が控えに回ります。守備位置の「×」は、その位置の守備適性がない選手です。</p>':''}
+    <ol class="lul"><li class="lhd" aria-hidden="true"><span>打順</span><span>守備</span><span>選手</span><span>守備力</span><span class="ms">ミ・パ・走</span></li>${rows}</ol>
+    <div class="lus"><div><h4>控え</h4><p>${bench.length?bench.map(b=>`${esc(ALL[b.id].n)}<small>（${esc(ALL[b.id].ps.split('').join('・'))}）</small>`).join('、'):'なし'}</p></div>
+    <div><h4>投手</h4><p>${pit.map(b=>`<span>${esc(b.slot.label.replace('投手',''))}</span>${esc(ALL[b.id].n)}`).join('　')}</p></div></div></div>`;}
+function onLUChange(t){const i=+t.dataset.lu,k=+t.dataset.row;const lu=getLU(S,i).map(r=>({...r}));
+  if(t.dataset.f==='pos'){const p=t.value;const j=lu.findIndex(r=>r.pos===p);if(j>=0&&j!==k)lu[j].pos=lu[k].pos;lu[k].pos=p;}
+  else{const id=+t.value;const j=lu.findIndex(r=>r.id===id);if(j>=0&&j!==k){const tmp=lu[j].id;lu[j].id=lu[k].id;lu[k].id=tmp;}else lu[k].id=id;}
+  setLU(i,lu);}
 
 /* ================= 進行 ================= */
 function startPhase(){S.stamp++;ACT=null;}
@@ -698,7 +825,7 @@ function nextLottery(){
   S.lot=null;
   const left=[...Array(S.n).keys()].filter(i=>S.won[i]==null);
   if(left.length){left.forEach(i=>S.sel[i]=null);
-    left.forEach(i=>{if(!S.cands.some(id=>!S.won.includes(id)&&canPlace(i,ALL[id]))){const used=drafted();const c=ALL.filter(x=>inLeague(x,S.cfg.league)&&!used.has(x.id)&&!S.cands.includes(x.id)&&canPlace(i,x)&&(S.mode==='free'||eligible(x,SLd(S)[S.round],'pos',false)));if(c.length)S.cands.push(pick1(c).id);}});
+    left.forEach(i=>{if(!S.cands.some(id=>!S.won.includes(id)&&canPlace(i,ALL[id]))){const e=extraCand(i);if(e!=null)S.cands.push(e);}});
     S.phase='repick';startPhase();lsSet(LK,S);render();changed();return;}
   if(S.mode==='free'){S.phase='assign';startPhase();S.asg=Array(S.n).fill(null);[...Array(S.n).keys()].forEach(i=>{const o=openSlots(i,ALL[S.won[i]]);if(o.length===1)S.asg[i]=o[0].r;});lsSet(LK,S);render();changed();return;}
   commitRound();}
@@ -727,7 +854,7 @@ function maybeReveal(){
   const guest=NET.role==='guest';
   $('btnRevOk').style.display=guest?'none':'';$('btnRevOk').textContent=anyDup?'抽選へ':'次へ';
   $('revWait').style.display=guest?'':'none';
-  $('rev').style.display='flex';}
+  $('rev').classList.toggle('many',R.items.length>6);$('rev').style.display='flex';}
 
 /* ---- 抽選演出（スロット風） ---- */
 let lotTimer=null;
@@ -749,7 +876,8 @@ function maybeLottery(){
 /* ================= 操作 ================= */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.set){const v=t.dataset.v;const k={segN:'n',segC:'cand',segB:'bench',segL:'league',segS:'strength',segH:'hostSeat'}[t.dataset.set];CFG[k]=/^\d+$/.test(v)?+v:v;renderSetup();return;}
+  if(t.dataset.set){const v=t.dataset.v;readNames();if(t.dataset.set==='segHP'){CFG.hostPlays=v==='play';renderSetup();return;}const k={segN:'n',segN2:'n',segC:'cand',segB:'bench',segSP:'sp',segL:'league',segS:'strength'}[t.dataset.set];CFG[k]=/^\d+$/.test(v)?+v:v;if(k==='n'&&CFG.n<=8&&t.dataset.set==='segN')CFG.more=false;renderSetup();return;}
+  if(t.dataset.more){readNames();CFG.more=!CFG.more;renderSetup();return;}
   if(t.dataset.seat!==undefined&&S){NET.seat=+t.dataset.seat;sendGuest({t:'seat',seat:NET.seat});render();return;}
   if(t.dataset.act!==undefined&&S){ACT=+t.dataset.act;render();return;}
   if(t.dataset.pick!==undefined&&S){const k=+t.dataset.pick;const i=activeSeat();if(i==null||!(S.phase==='pick'||S.phase==='repick'))return;
@@ -768,8 +896,8 @@ document.addEventListener('click',e=>{
     S.picks.forEach((row,i)=>{const r=S.mode==='free'?last.slots[i]:S.round;row[r]=null;});
     S.cands=last.cands;S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.asg=Array(S.n).fill(null);S.lots=[];S.phase='pick';startPhase();persist();render();changed();return;}
   if(t.id==='btnStart'){readNames();S=blank();S.cands=gen();persist();showView('draft');render();
-    if(CFG.way==='host'){NET.role='host';NET.owners={};NET.owners[Math.min(CFG.hostSeat,S.n-1)]=HOSTID;ACT=null;hostRoom();render();}return;}
-  if(t.id==='btnJoin'){const code=$('codeIn').value.trim().toLowerCase();if(!/^[a-z0-9]{3,8}$/.test(code)){$('joinMsg').innerHTML='<div class="warn">部屋番号を確認してください</div>';return;}joinRoom(code);return;}
+    if(CFG.way==='host'){NET.role='host';NET.owners={};NET.hostSeat=CFG.hostPlays?0:null;if(CFG.hostPlays)NET.owners[0]=HOSTID;ACT=null;hostRoom();render();}return;}
+  if(t.id==='btnJoin'){const name=$('myName').value.replace(/\s+/g,' ').trim();if(!name){$('joinMsg').innerHTML='<div class="warn">あなたの名前を入れてください</div>';$('myName').focus();return;}NET.myName=name.slice(0,12);try{localStorage.setItem('pwdraft.myname',NET.myName)}catch(e){}const code=$('codeIn').value.trim().toLowerCase();if(!/^[a-z0-9]{3,8}$/.test(code)){$('joinMsg').innerHTML='<div class="warn">部屋番号を確認してください</div>';return;}joinRoom(code);return;}
   if(t.id==='btnNew'){
     if(S&&!isDone(S)&&(NET.role!=='local'||S.log.length||S.sel.some(v=>v!=null)||S.won.some(v=>v!=null))&&$('setup').style.display==='none'&&$('hist').style.display!=='block'){
       $('cfmMsg').textContent=NET.role==='guest'?'部屋から抜けます。ホストの画面ではドラフトが続きます。':
@@ -783,24 +911,28 @@ document.addEventListener('click',e=>{
   if(t.id==='btnHist'){showView('hist');loadHist();return;}
   if(t.dataset.csv){const d=t.dataset.csv==='cur'?snapshotOf(S):HIST[t.dataset.csv];if(d)saveCsv(d);return;}
   if(t.dataset.copy){const d=t.dataset.copy==='cur'?snapshotOf(S):HIST[t.dataset.copy];if(d)copyText(d);return;}
-  if(t.dataset.view){const d=HIST[t.dataset.view];if(d){$('histView').innerHTML=`<h2 style="font-size:22px;margin:4px 0 10px">${esc(d.names.join(' vs '))}</h2><div class="rg" id="hvg"></div>`;renderRosters(d,$('hvg'));$('histView').scrollIntoView({behavior:'smooth'});}return;}
+  if(t.dataset.lut!==undefined){LUT=+t.dataset.lut;if($('hist').style.display==='block'&&HVIEW&&$('hlu'))renderLineup(HVIEW,$('hlu'),false);else render();return;}
+  if(t.dataset.lurec!==undefined&&S){const i=+t.dataset.lurec;setLU(i,recOrder(getLU(S,i)));toast('おすすめの打順にしました');return;}
+  if(t.dataset.lureset!==undefined&&S){const i=+t.dataset.lureset;setLU(i,defaultLU(S,i));toast('ドラフトの並びに戻しました');return;}
+  if(t.dataset.view){const d=HIST[t.dataset.view];if(d){HVIEW=d;LUT=0;$('histView').innerHTML=`<h2 style="font-size:22px;margin:4px 0 10px">${esc(d.names.join(' vs '))}</h2><div class="rg" id="hvg"></div>${d.round>=SLd(d).length?'<h3 class="luT">オーダー</h3><div class="lu" id="hlu"></div>':''}`;renderRosters(d,$('hvg'));if($('hlu'))renderLineup(d,$('hlu'),false);$('histView').scrollIntoView({behavior:'smooth'});}return;}
   if(t.dataset.resume){const d=HIST[t.dataset.resume];if(d){const n=d.n||d.names.length;
     S={...d,n,v:0,mode:d.mode||'pos',cfg:d.cfg||{cand:5,league:'all',top:100,mainOnly:false},stamp:1,cands:[],sel:Array(n).fill(null),won:Array(n).fill(null),asg:Array(n).fill(null),phase:'pick',queue:[],lot:null,lots:[]};
     S.cands=gen();lsSet(LK,S);showView('draft');render();}return;}
 });
 function goHome(){leaveNet();S=null;lsSet(LK,null);$('lot').style.display='none';$('rev').style.display='none';$('hist').style.display='none';render();window.scrollTo({top:0});}
-function readNames(){CFG.names=[0,1,2,3,4,5,6,7].map(i=>$('nm'+i)?$('nm'+i).value:CFG.names[i]);}
+function readNames(){CFG.names=[...Array(MAXN).keys()].map(i=>$('nm'+i)?$('nm'+i).value:CFG.names[i]);if($('hostName'))CFG.hostName=$('hostName').value;}
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.lu!==undefined&&S){onLUChange(t);return;}
   if(t.name==='way'){readNames();CFG.way=t.value;renderSetup();}
   if(t.name==='mode'){readNames();CFG.mode=t.value;renderSetup();}
   if(t.id==='mainOnly')CFG.mainOnly=t.checked;
   if(t.id==='showSc'){showSc=t.checked;render();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cfm').style.display==='flex')$('cfm').style.display='none';});
 document.addEventListener('input',e=>{if(e.target.id==='topR'){CFG.top=+e.target.value;$('topHint').textContent=`各ポジションの評価値で上位${CFG.top}%の選手だけを出します`;}
-  if(/^nm\d$/.test(e.target.id)){CFG.names[+e.target.id.slice(2)]=e.target.value;if(CFG.way==='host'){const b=document.querySelector(`[data-set=segH][data-v="${e.target.id.slice(2)}"]`);if(b)b.textContent=e.target.value.trim()||'プレイヤー'+(+e.target.id.slice(2)+1);}}});
+  if(/^nm\d+$/.test(e.target.id)){CFG.names[+e.target.id.slice(2)]=e.target.value;if(CFG.way==='host'){const b=document.querySelector(`[data-set=segH][data-v="${e.target.id.slice(2)}"]`);if(b)b.textContent=e.target.value.trim()||'プレイヤー'+(+e.target.id.slice(2)+1);}}});
 
 /* ================= 記録 ================= */
-let HIST={},CFM_ACT=null;
+let HIST={},CFM_ACT=null,HVIEW=null;
 async function loadHist(){
   HIST={...lsGet(HK,{})};
   const list=Object.values(HIST).sort((a,b)=>b.updated-a.updated);
@@ -814,6 +946,8 @@ function rows(d){
   const SL=SLd(d);const lab=x=>x?x.n+'('+TEAMS[x.t]+')':'';const names=d.names;
   const out=[['チーム表'],['枠',...names.flatMap(n=>[n,'球団'])]];
   SL.forEach((s,r)=>out.push([s.label,...d.picks.flatMap(row=>{const x=P(row[r]);return [x?x.n:'',x?TEAMS[x.t]:''];})]));
+  if(d.round>=SL.length){out.push([],['オーダー'],['打順',...names.flatMap(n=>[n,'守備'])]);
+    const L=names.map((_,i)=>getLU(d,i));for(let k=0;k<9;k++)out.push([k+1+'番',...L.flatMap(lu=>lu[k]?[ALL[lu[k].id].n,lu[k].pos]:['',''])]);}
   out.push([],['指名の記録'],['巡',...names.map(n=>n+'の指名'),'抽選','候補']);
   (d.log||[]).forEach((lg,r)=>{
     const won=lg.won||[lg.a,lg.b];const slots=lg.slots||[lg.slotA,lg.slotB];
