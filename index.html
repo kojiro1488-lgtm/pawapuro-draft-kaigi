@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:var(--turf2);min-height:44px}
 .st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:12px}
 .st div{background:var(--bg);border-radius:8px;padding:3px 4px;text-align:center;line-height:1.25}
 .st b{display:block;font-size:16px}
-.gS,.gA{color:#e0331f}.gB{color:#e67a00}.gC{color:#b59b00}.gD{color:#3a9a3a}.gE{color:#2f7de1}.gF,.gG{color:#8a8f99}
+.gS{color:#E91E63}.gA{color:#FF69B4}.gB{color:#FF3B30}.gC{color:#FF9500}.gD{color:#FFCC00}.gE{color:#34C759}.gF{color:#32ADE6}.gG{color:#8E8E93}
 .df{font-size:13px;display:flex;flex-wrap:wrap;gap:4px}
 .df span{background:var(--bg);border-radius:6px;padding:1px 7px}
 .df span.m{outline:2px solid var(--turf2);font-weight:700}
@@ -152,7 +152,11 @@ input[type=range]{width:100%;accent-color:var(--turf2);min-height:44px}
   <div class="cands" id="cands"></div>
 
 <style>
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--turf);color:var(--chalk);border-radius:14px;padding:12px 14px;margin-top:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--turf);color:var(--chalk);border-radius:0 0 14px 14px;padding:10px 14px;position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(1208px,100%);z-index:15;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
+.bar:empty{display:none}
+.status span.now{opacity:.85}
+.status span.done{color:var(--gold)}
+.status span.won{opacity:.9}
 .bar p{margin:0;font-weight:700}
 .bar .acts{display:flex;gap:8px;flex-wrap:wrap}
 .bar button{background:var(--gold);color:#1a1200}
@@ -178,6 +182,30 @@ input[type=range]{width:100%;accent-color:var(--turf2);min-height:44px}
 #lotRes{font-size:22px;font-weight:800;min-height:30px;margin-bottom:12px}
 #lot button{background:var(--gold);color:#1a1200}
 </style>
+<style>
+#rev{position:fixed;inset:0;background:rgba(5,20,14,.82);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#rev .panel{background:var(--turf);color:var(--chalk);border-radius:20px;padding:22px;width:min(560px,100%);border:4px solid var(--gold);max-height:92vh;overflow:auto}
+#rev h2{font-size:26px;text-align:center}
+#revSub{text-align:center;margin:2px 0 14px;opacity:.85}
+#revList{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+#revList li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-left:8px solid var(--pc);border-radius:12px;padding:10px 12px}
+#revList .who{font-weight:800;min-width:5em}
+#revList .arw{opacity:.7}
+#revList .pl{flex:1;min-width:0}#revList .pl b{font-size:20px;display:block}#revList .pl small{opacity:.8}
+#revList li.dup{background:rgba(255,200,61,.18)}
+#revList .tag{background:var(--gold);color:#1a1200;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px;white-space:nowrap}
+#revNote{text-align:center;min-height:1em;margin:0 0 12px;font-weight:700;color:var(--gold)}
+#rev .acts{text-align:center}#rev button{background:var(--gold);color:#1a1200;min-width:140px}
+#revWait{text-align:center;opacity:.85;margin:0}
+</style>
+<div id="rev" role="dialog" aria-modal="true" aria-labelledby="revT"><div class="panel">
+  <h2 id="revT">指名結果</h2><p id="revSub"></p>
+  <ul id="revList"></ul>
+  <p id="revNote" aria-live="polite"></p>
+  <div class="acts"><button id="btnRevOk">次へ</button></div>
+  <p id="revWait">ホストが進めるのを待っています…</p>
+</div></div>
+
 <div id="lot" role="dialog" aria-modal="true" aria-labelledby="lotT"><div class="panel">
   <h2 id="lotT">抽選！</h2><p id="lotSub"></p>
   <div class="reel" id="reel"></div>
@@ -303,7 +331,7 @@ function batBonus(x,pos,mode){let b=0;
   const has=k=>x.sp.includes(k);
   if(!(has('パワーヒッター')||has('ラインドライブ')))b+=(x.traj-2)*5;return b;}
 function bScore(x,pos,mode){
-  if(pos==='DH')return Math.round(x.p+.7*x.m+.3*x.s+batBonus(x,'DH',mode));
+  if(pos==='DH'){const md=x.df[DPOS.indexOf(x.ps[0])]??20;return Math.round(x.p+.7*x.m+.4*x.s+.05*(md+x.a+x.c)+batBonus(x,'DH',mode));}
   const d=defAt(x,pos);const w=W[pos];let s=0;
   for(const k in w){let v=k==='d'?d:x[k];if(v<20&&k!=='p'&&k!=='m')v-=15;s+=w[k]*v;}
   if(pos==='二'||pos==='遊'){if(d<60)s-=25;if(x.s<60)s-=5;if(x.a<60)s-=5;}
@@ -409,7 +437,7 @@ function note(t){$('saveNote').textContent=t;}
 const NET={role:'local',peer:null,conns:[],conn:null,code:'',seat:null,me:null,owners:{},lastLot:null,timer:null,mySel:null,myAsg:null};
 const stampOf=()=>S.round+':'+S.stamp;
 const PID=c=>'pwdraft26-'+c;
-function pack(){return {v:++S.v,id:S.id,mode:S.mode,n:S.n,names:S.names,cfg:S.cfg,round:S.round,stamp:S.stamp,cands:S.cands,sel:S.sel,won:S.won,phase:S.phase,lot:S.lot,asg:S.asg,picks:S.picks,owners:NET.owners};}
+function pack(){return {v:++S.v,id:S.id,mode:S.mode,n:S.n,names:S.names,cfg:S.cfg,round:S.round,stamp:S.stamp,cands:S.cands,sel:S.sel,won:S.won,phase:S.phase,lot:S.lot,rev:S.rev,asg:S.asg,picks:S.picks,owners:NET.owners};}
 function emitState(){if(NET.role!=='host'||!S)return;const m={t:'state',d:pack()};NET.conns.forEach(c=>{if(c.open)try{c.send(m)}catch(e){}});}
 function changed(){if(NET.role==='host')emitState();}
 function hostRoom(retry=0){
@@ -451,7 +479,7 @@ function joinRoom(code){
       const prevStamp=S?stampOf():null;S=Object.assign(S&&S.id===d.id?S:{log:[]},d);NET.owners=d.owners||{};
       if(NET.seat!=null&&NET.owners[NET.seat]!==NET.me&&NET.owners[NET.seat]!=null)NET.seat=null;
       if(stampOf()!==prevStamp){NET.mySel=null;NET.myAsg=null;}
-      showView('draft');render();maybeLottery();});
+      showView('draft');render();maybeReveal();maybeLottery();});
     conn.on('close',()=>{toast('ホストとの接続が切れました');});});}
 function sendGuest(m){if(NET.role==='guest'&&NET.conn&&NET.conn.open)try{NET.conn.send(Object.assign({st:S?stampOf():null},m))}catch(e){}}
 function sendPresence(){sendGuest({t:'sel',sel:NET.mySel});if(NET.myAsg!=null)sendGuest({t:'asg',asg:NET.myAsg});}
@@ -466,6 +494,7 @@ function spTags(x){
   const key=x.type==='B'?k=>KEYB.includes(k):k=>/^(ノビ[ＡＢ]|球持ち○|奪三振|キレ○)$/.test(k);
   return x.all.map(o=>o.bad?`<i class="bad">${esc(o.n)}</i>`:key(o.n)?`<em>${esc(o.n)}</em>`:esc(o.n)).join('・');}
 function dfLine(x){return [...x.ps].map((c,i)=>{const v=x.df[DPOS.indexOf(c)];return `<span class="${i===0?'m':''}">${c} <b class="g${grade(v??0)}">${v??'-'}</b></span>`;}).join('');}
+const canSee=i=>NET.role==='local'||iControl(i);
 const selOf=i=>NET.role==='guest'&&i===NET.seat&&S.won[i]==null?(NET.mySel??S.sel[i]):S.sel[i];
 function card(id){
   const x=ALL[id];const free=S.mode==='free';const slot=free?null:BASE[S.round];
@@ -485,11 +514,12 @@ function card(id){
   let foot;
   if(wonBy>=0)foot=`<div class="got" style="background:${COLORS[wonBy]}">${esc(nm(wonBy))}が獲得</div>`;
   else{const active=S.phase==='pick'||S.phase==='repick';
-    foot=`<div class="picks">${[...Array(S.n).keys()].map(i=>{const on=selOf(i)===id;const ok=active&&S.won[i]==null&&iControl(i)&&canPlace(i,x);
+    foot=`<div class="picks">${[...Array(S.n).keys()].map(i=>{const on=canSee(i)&&selOf(i)===id;const ok=active&&S.won[i]==null&&iControl(i)&&canPlace(i,x);
       return `<button class="${on?'on':''}" style="--pc:${COLORS[i]}" data-p="${i}" data-k="${id}" ${ok?'':'disabled'}>${esc(nm(i))}</button>`;}).join('')}</div>`;}
-  const anySel=[...Array(S.n).keys()].some(i=>selOf(i)===id);
+  const anySel=[...Array(S.n).keys()].some(i=>canSee(i)&&selOf(i)===id);
   return `<article class="c ${anySel?'sel':''} ${wonBy>=0?'taken':''}"><span class="sc">評価 ${sc}</span><h3>${esc(x.n)}</h3><div class="tm">${esc(TEAMS[x.t])}${x.type==='B'?'　'+esc(x.ps[0])+'がメイン':'　投手'}</div>${body}${foot}</article>`;}
-function render(){
+function render(){render0();fitBar();}
+function render0(){
   const on=!!S;$('setup').style.display=on?'none':'';
   if(!on){$('board').style.display='none';$('rosters').style.display='none';renderSetup();return;}
   const N=nSlots(),SL=slotsOf(S.mode),free=S.mode==='free',guest=NET.role==='guest';
@@ -508,10 +538,11 @@ function render(){
     let bar='';
     if(S.phase==='pick'||S.phase==='repick'){
       const waiting=[...Array(S.n).keys()].filter(i=>S.won[i]==null);
-      const st=[...Array(S.n).keys()].map(i=>{const w=S.won[i],s=selOf(i);const t=w!=null?'獲得：'+ALL[w].n:s!=null?(guest&&i!==NET.seat?'選択済み':ALL[s].n):'未選択';return `<span><i class="dot" style="background:${COLORS[i]}"></i><b>${esc(nm(i))}</b>：${esc(t)}</span>`;}).join('');
+      const st=[...Array(S.n).keys()].map(i=>{const w=S.won[i],s=selOf(i);const t=w!=null?'獲得：'+ALL[w].n:s!=null?'選択完了':'選択中';return `<span class="${w!=null?'won':s!=null?'done':'now'}"><i class="dot" style="background:${COLORS[i]}"></i><b>${esc(nm(i))}</b>：${esc(t)}</span>`;}).join('');
       const ready=waiting.every(i=>S.sel[i]!=null);
       bar=`<div class="status">${S.phase==='repick'?'<span>抽選に外れた人は、残りから選び直してください</span>':''}${st}</div><div class="acts">${guest?'<p style="font-weight:400">全員が選んだら、ホストが確定します</p>':`<button id="btnOk" ${ready?'':'disabled'}>指名を確定</button>`}</div>`;}
     else if(S.phase==='lottery'){bar=`<p>抽選中…</p>`;}
+    else if(S.phase==='reveal'){bar=`<p>指名結果を発表中…</p>`;}
     else if(S.phase==='assign'){
       bar=`<div class="assign">${[...Array(S.n).keys()].map(i=>{const x=ALL[S.won[i]];const cur=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];
         const btns=iControl(i)?openSlots(i,x).map(({s,r})=>`<button class="${cur===r?'on':''}" data-asg="${i}" data-r="${r}">${s.label}</button>`).join(''):(S.asg[i]!=null?esc(slotsOf(S.mode)[S.asg[i]].label):'選択中…');
@@ -525,6 +556,8 @@ function render(){
   $('rosTitle').textContent=S.round>=N?'ドラフト完了！全チームのメンバー':'ここまでの指名';
   $('doneActs').innerHTML=guest?'':`<button data-csv="cur">CSVで保存</button><button data-copy="cur">結果をコピー</button>`;
   showNet();}
+function fitBar(){const b=$('bar');const on=!!S&&$('board').style.display!=='none';document.body.style.paddingTop=on?b.offsetHeight+'px':'';}
+addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe($('bar'));
 function renderRosters(d,el){
   const SL=slotsOf(d.mode||'pos');
   el.innerHTML=d.picks.map((row,i)=>`<div class="team"><h3 style="background:${COLORS[i]}">${esc(d.names[i]||'プレイヤー'+(i+1))}</h3><ol>${SL.map((s,r)=>{const x=P(row[r]);return `<li class="${x?'':'empty'}"><span class="k">${s.label}</span><span class="n">${x?esc(x.n):'—'}</span><span class="t">${x?esc(TEAMS[x.t]):''}</span></li>`}).join('')}</ol></div>`).join('');}
@@ -550,6 +583,10 @@ function renderSetup(){
 /* ================= 進行 ================= */
 function startPhase(){S.stamp++;}
 function confirmPicks(){
+  const items=[...Array(S.n).keys()].filter(i=>S.won[i]==null).map(i=>({i,k:S.sel[i]}));
+  S.rev={id:Math.random().toString(36).slice(2,8),from:S.phase,round:S.round,items};S.phase='reveal';lsSet(LK,S);render();changed();maybeReveal();}
+function revealDone(){
+  if(!S||S.phase!=='reveal')return;S.rev=null;S.phase='pick';
   const groups={};[...Array(S.n).keys()].forEach(i=>{if(S.won[i]!=null)return;const k=S.sel[i];(groups[k]=groups[k]||[]).push(i);});
   const q=[];Object.entries(groups).forEach(([k,arr])=>{k=+k;if(arr.length===1)S.won[arr[0]]=k;else q.push({key:k,who:arr});});
   S.queue=q;nextLottery();}
@@ -570,7 +607,24 @@ function commitRound(){
   S.round++;S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.asg=Array(S.n).fill(null);S.lots=[];S.lot=null;S.phase='pick';startPhase();
   S.cands=S.round<nSlots()?gen():[];
   persist();render();changed();
-  if(S.round>=nSlots()){toast('ドラフト完了！');$('rosters').scrollIntoView({behavior:'smooth'});}else window.scrollTo({top:$('board').offsetTop-8,behavior:'smooth'});}
+  if(S.round>=nSlots()){toast('ドラフト完了！');$('rosters').scrollIntoView({behavior:'smooth'});}else window.scrollTo({top:$('board').offsetTop-$('bar').offsetHeight-8,behavior:'smooth'});}
+
+/* ---- 指名結果の発表 ---- */
+function maybeReveal(){
+  const R=S&&S.rev;if(!R||S.phase!=='reveal'){$('rev').style.display='none';NET.lastRev=null;return;}
+  if(NET.lastRev===R.id)return;NET.lastRev=R.id;
+  const cnt={};R.items.forEach(o=>cnt[o.k]=(cnt[o.k]||0)+1);
+  const SL=slotsOf(S.mode);
+  $('revT').textContent=(R.from==='repick'?'再指名の結果':'第'+(R.round+1)+'巡の指名結果');
+  $('revSub').textContent=S.mode==='free'?'ポジション自由':SL[R.round].label;
+  $('revList').innerHTML=R.items.map(o=>{const x=ALL[o.k];const dup=cnt[o.k]>1;
+    return `<li class="${dup?'dup':''}" style="--pc:${COLORS[o.i]}"><span class="who">${esc(nm(o.i))}</span><span class="arw">→</span><span class="pl"><b>${esc(x.n)}</b><small>${esc(TEAMS[x.t])}</small></span>${dup?'<span class="tag">かぶり！</span>':''}</li>`;}).join('');
+  const anyDup=Object.values(cnt).some(c=>c>1);
+  $('revNote').textContent=anyDup?'かぶった選手は、このあと抽選で決めます':'';
+  const guest=NET.role==='guest';
+  $('btnRevOk').style.display=guest?'none':'';$('btnRevOk').textContent=anyDup?'抽選へ':'次へ';
+  $('revWait').style.display=guest?'':'none';
+  $('rev').style.display='flex';}
 
 /* ---- 抽選演出（スロット風） ---- */
 let lotTimer=null;
@@ -602,6 +656,7 @@ document.addEventListener('click',e=>{
     S.asg[i]=r;lsSet(LK,S);render();changed();return;}
   if(t.id==='btnPlace'){commitRound();return;}
   if(t.id==='btnOk'){confirmPicks();return;}
+  if(t.id==='btnRevOk'){$('rev').style.display='none';revealDone();return;}
   if(t.id==='btnLotOk'){$('lot').style.display='none';lotDone();return;}
   if(t.id==='btnReroll'){S.cands=gen();startPhase();lsSet(LK,S);render();changed();return;}
   if(t.id==='btnUndo'){const last=S.log.pop();if(!last)return;S.round--;
@@ -626,7 +681,7 @@ document.addEventListener('click',e=>{
     S={...d,n,v:0,mode:d.mode||'pos',cfg:d.cfg||{cand:5,league:'all',top:100,mainOnly:false},stamp:1,cands:[],sel:Array(n).fill(null),won:Array(n).fill(null),asg:Array(n).fill(null),phase:'pick',queue:[],lot:null,lots:[]};
     S.cands=gen();lsSet(LK,S);showView('draft');render();}return;}
 });
-function goHome(){leaveNet();S=null;lsSet(LK,null);$('lot').style.display='none';$('hist').style.display='none';render();window.scrollTo({top:0});}
+function goHome(){leaveNet();S=null;lsSet(LK,null);$('lot').style.display='none';$('rev').style.display='none';$('hist').style.display='none';render();window.scrollTo({top:0});}
 function readNames(){CFG.names=[0,1,2,3].map(i=>$('nm'+i)?$('nm'+i).value:CFG.names[i]);}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.name==='way'){readNames();CFG.way=t.value;renderSetup();}
@@ -669,7 +724,7 @@ function showView(v){const h=v==='hist';$('hist').style.display=h?'block':'none'
 /* ================= 起動 ================= */
 function start(data){
   const saved=data&&data.names?data:lsGet(LK,null);
-  if(saved&&saved.names&&Array.isArray(saved.picks)&&saved.n){S=saved;if(S.phase==='lottery'){S.phase='pick';S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.lot=null;S.lots=[];}
+  if(saved&&saved.names&&Array.isArray(saved.picks)&&saved.n){S=saved;if(S.phase==='reveal'){S.phase=(S.rev&&S.rev.from)||'pick';S.rev=null;}if(S.phase==='lottery'){S.phase='pick';S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.lot=null;S.lots=[];}
     if(S.round<nSlots()&&!S.cands?.length)S.cands=gen();}
   render();}
 start({});
