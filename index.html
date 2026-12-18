@@ -262,6 +262,9 @@ input[type=range]{width:100%;accent-color:var(--turf2);min-height:44px}
 .hi button{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:40px}
 .empty{color:var(--mute)}
 #histView{margin-top:16px}
+.hi button.del,.hlActs button.del{color:#d8432c;border-color:#d8432c}
+.hlActs{display:flex;justify-content:flex-end;margin-top:4px}
+.hlActs button{background:var(--bg);border:1px solid var(--line);min-height:40px}
 </style>
 <section id="hist" class="wrap">
   <h2>ドラフトの記録</h2>
@@ -669,10 +672,12 @@ document.addEventListener('click',e=>{
     if(S&&!isDone(S)&&(NET.role!=='local'||S.log.length||S.sel.some(v=>v!=null)||S.won.some(v=>v!=null))&&$('setup').style.display==='none'&&$('hist').style.display!=='block'){
       $('cfmMsg').textContent=NET.role==='guest'?'部屋から抜けます。ホストの画面ではドラフトが続きます。':
         (NET.role==='host'?'部屋を閉じるので、参加中の友達もつながらなくなります。ここまでの指名は「記録を見る」から続きを再開できます。':'ここまでの指名は「記録を見る」から続きを再開できます。');
-      $('cfm').style.display='flex';$('cfmNo').focus();return;}
+      askCfm('ドラフトをやめてホームに戻る？',$('cfmMsg').textContent,'ホームに戻る',goHome);return;}
     goHome();return;}
   if(t.id==='cfmNo'){$('cfm').style.display='none';return;}
-  if(t.id==='cfmYes'){$('cfm').style.display='none';goHome();return;}
+  if(t.id==='cfmYes'){$('cfm').style.display='none';const f=CFM_ACT;CFM_ACT=null;if(f)f();return;}
+  if(t.dataset.del){const d=HIST[t.dataset.del];if(d){const id=d.id;askCfm('この記録を削除する？',`「${d.names.join(' vs ')}」の記録を削除します。削除すると元に戻せません。`,'削除する',()=>delHist([id]));}return;}
+  if(t.dataset.delall){const ids=Object.keys(HIST);if(ids.length)askCfm('記録をすべて削除する？',`この端末に保存されている${ids.length}件の記録をすべて削除します。削除すると元に戻せません。`,'すべて削除',()=>delHist(ids));return;}
   if(t.id==='btnHist'){showView('hist');loadHist();return;}
   if(t.dataset.csv){const d=t.dataset.csv==='cur'?snapshotOf(S):HIST[t.dataset.csv];if(d)saveCsv(d);return;}
   if(t.dataset.copy){const d=t.dataset.copy==='cur'?snapshotOf(S):HIST[t.dataset.copy];if(d)copyText(d);return;}
@@ -693,12 +698,16 @@ document.addEventListener('input',e=>{if(e.target.id==='topR'){CFG.top=+e.target
   if(/^nm\d$/.test(e.target.id))CFG.names[+e.target.id.slice(2)]=e.target.value;});
 
 /* ================= 記録 ================= */
-let HIST={};
+let HIST={},CFM_ACT=null;
 async function loadHist(){
   HIST={...lsGet(HK,{})};
   const list=Object.values(HIST).sort((a,b)=>b.updated-a.updated);
   $('hl').innerHTML=list.length?list.map(d=>{const N=slotsOf(d.mode||'pos').length;const dt=new Date(d.updated);const ds=`${dt.getFullYear()}/${dt.getMonth()+1}/${dt.getDate()} ${dt.getHours()}:${String(dt.getMinutes()).padStart(2,'0')}`;
-    return `<div class="hi"><div><b>${esc(d.names.join(' vs '))}</b><small>${ds}　${d.mode==='free'?'フリー':'ポジション別'}　${d.round>=N?'完了':'途中（'+d.round+'/'+N+'巡）'}</small></div><div class="acts"><button data-view="${esc(d.id)}">チームを見る</button>${d.round<N?`<button data-resume="${esc(d.id)}">続きから</button>`:''}<button data-csv="${esc(d.id)}">CSV</button><button data-copy="${esc(d.id)}">コピー</button></div></div>`}).join(''):'<p class="empty">まだ記録がありません。</p>';}
+    return `<div class="hi"><div><b>${esc(d.names.join(' vs '))}</b><small>${ds}　${d.mode==='free'?'フリー':'ポジション別'}　${d.round>=N?'完了':'途中（'+d.round+'/'+N+'巡）'}</small></div><div class="acts"><button data-view="${esc(d.id)}">チームを見る</button>${d.round<N?`<button data-resume="${esc(d.id)}">続きから</button>`:''}<button data-csv="${esc(d.id)}">CSV</button><button data-copy="${esc(d.id)}">コピー</button><button class="del" data-del="${esc(d.id)}">削除</button></div></div>`}).join('')+`<div class="hlActs"><button class="del" data-delall="1">記録をすべて削除</button></div>`:'<p class="empty">まだ記録がありません。</p>';}
+function askCfm(title,msg,yes,act){$('cfmT').textContent=title;$('cfmMsg').textContent=msg;$('cfmYes').textContent=yes;CFM_ACT=act;$('cfm').style.display='flex';$('cfmNo').focus();}
+function delHist(ids){const h=lsGet(HK,{});ids.forEach(id=>delete h[id]);lsSet(HK,h);
+  if(S&&ids.includes(S.id)&&!isDone(S)&&$('hist').style.display==='block'){S=null;lsSet(LK,null);}
+  $('histView').innerHTML='';loadHist();toast(ids.length>1?'記録をすべて削除しました':'記録を削除しました');}
 function rows(d){
   const SL=slotsOf(d.mode||'pos');const lab=x=>x?x.n+'('+TEAMS[x.t]+')':'';const names=d.names;
   const out=[['チーム表'],['枠',...names.flatMap(n=>[n,'球団'])]];
