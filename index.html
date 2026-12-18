@@ -319,7 +319,8 @@ const P=k=>typeof k==='number'?ALL[k]:(k!=null&&KEYID[k]!=null?ALL[KEYID[k]]:nul
 const FT={"パワーヒッター":15,"広角打法":12,"プルヒッター":12,"アベレージヒッター":12,"対ストレート○":10,"逆境○":8,"ラインドライブ":8,"代打○":4,"ローボールヒッター":8,"恐怖の満塁男":8,"チャンスメーカー":6,"チャンスＢ":6,"初球○":6,"走塁Ａ":6,"送球Ａ":6,"意外性":6,"盗塁Ａ":6,"走塁Ｂ":6,"対左投手Ｂ":6,"守備職人":6,"インコースヒッター":6,"アウトコースヒッター":6,"ハイボールヒッター":6,"送球Ｃ":4,"盗塁Ｂ":4,"走塁Ｃ":4,"対左投手Ｃ":4,"チャンスＣ":4,"盗塁Ｃ":4,"送球Ｂ":4,"流し打ち":4,"対変化球○":4,"調子極端":4,"バント職人":4,"内野安打○":2,"サヨナラ男":2,"満塁男":2,"決勝打":2,"固め打ち":2,"粘り打ち":2,"マルチ弾":2,"レーザービーム":2,"悪球打ち":2,"いぶし銀":2,"バント○":2,"キャッチャーＢ":2,"かく乱":2,"存在感":2,"フレーミング◎":2,"ホーム突入":1,"キャッチャーＣ":1,"ホーム死守":1,"ダメ押し":1,"フレーミング○":1,"ブロッキング":1,"調子安定":1,"選球眼":0,"ヘッドスライディング":0,"死球集中":0,"カット打ち":0,"チームプレイ○":0,"夏男":0,"春男":0,"オリックスキラー":0,"国際大会○":0,"巨人キラー":0,"ヤクルトキラー":0,"秋男":0,"楽天キラー":0,"阪神キラー":0,"走塁Ｆ":0,"ロッテキラー":0,"ファイターズキラー":0,"ホークスキラー":0,"プレッシャーラン":0,"DeNAキラー":0,"西武キラー":0,"高速チャージ":0,"お祭り男":0,"対左投手Ｅ":-2,"盗塁Ｅ":-2,"三振":-2,"チャンスＥ":-2,"キャッチャーＥ":-2,"盗塁Ｆ":-2,"エラー":-2,"送球Ｅ":-4,"走塁Ｅ":-4,"チャンスＦ":-4,"併殺":-4,"対左投手Ｆ":-6,"送球Ｆ":-6,"キャッチャーＦ":-6,"対左投手Ｇ":-6,"キャッチャーＧ":-10};
 const PT={"ノビＡ":12,"球持ち○":10,"ノビＢ":10,"奪三振":8,"キレ○":8,"勝ち運":6,"ノビＣ":4,"緩急○":4,"対ピンチＢ":4,"調子極端":4,"ジャイロボール":4,"クイックＢ":2,"クイックＡ":2,"ナチュラルシュート":2,"荒れ球":2,"真っスラ":2,"回またぎ○":2,"クロスファイヤー":2,"尻上がり":2,"火消し":2,"クイックＣ":1,"リリース○":1,"逃げ球":1,"内角攻め":1,"打球反応○":1,"存在感":1,"対左打者Ｅ":0,"打たれ強さＣ":0,"対左打者Ｃ":0,"牽制○":0,"打たれ強さＥ":0,"一発":0,"フライボールピッチャー":0,"ゴロピッチャー":0,"対ランナー":0,"緊急登板○":0,"打たれ強さＢ":0,"テンポ○":0,"ストライク先行":0,"要所○":0,"ポーカーフェイス":0,"低め○":0,"対ランナー○":0,"対左打者Ｂ":0,"ボール先行":0,"調子安定":0,"オリックスキラー":0,"ホークスキラー":0,"巨人キラー":0,"打たれ強さＦ":0,"中日キラー":0,"秋男":0,"ファイターズキラー":0,"広島キラー":0,"阪神キラー":0,"打たれ強さＡ":0,"夏男":0,"鉄腕":0,"西武キラー":0,"立ち上がり○":0,"春男":0,"国際大会○":0,"対ピンチＣ":0,"球速安定":0,"対ピンチＥ":0,"クイックＥ":-2,"対ピンチＦ":-2,"四球":-2,"抜け球":-2,"ノビＥ":-2,"乱調":-2,"対左打者Ｆ":-2,"力配分":-2,"寸前":-4,"スロースターター":-4,"対左打者Ｇ":-4,"クイックＦ":-4,"負け運":-4,"ノビＦ":-6,"ノビＧ":-6,"軽い球":-8};
 
-const W={捕:{p:1,m:.9,s:.8,a:.7,d:.4,c:.3},一:{p:1,m:.7,d:.45,a:.45,s:.4,c:.4},三:{p:1,m:.7,d:.45,a:.45,s:.4,c:.4},二:{d:1,s:.7,a:.6,p:.4,m:.4,c:.4},遊:{d:1,s:.7,a:.6,p:.4,m:.4,c:.4},左:{p:1,m:.7,s:.7,d:.7,a:.4,c:.4},中:{s:1,d:1,a:.6,p:.6,m:.6,c:.3},右:{p:.9,d:.8,s:.8,a:.8,m:.6,c:.3}};
+const WT={"W":{"捕":{"p":1,"m":0.9,"s":0.8,"a":0.7,"d":0.4,"c":0.3},"一":{"p":1,"m":0.7,"s":0.4,"a":0.45,"d":0.45,"c":0.4},"三":{"p":1,"m":0.7,"s":0.4,"a":0.45,"d":0.45,"c":0.4},"二":{"p":0.4,"m":0.4,"s":0.7,"a":0.6,"d":1,"c":0.4},"遊":{"p":0.4,"m":0.4,"s":0.7,"a":0.6,"d":1,"c":0.4},"左":{"p":1,"m":0.7,"s":0.7,"a":0.4,"d":0.7,"c":0.4},"中":{"p":0.6,"m":0.6,"s":1,"a":0.6,"d":1,"c":0.3},"右":{"p":0.9,"m":0.6,"s":0.8,"a":0.8,"d":0.8,"c":0.3},"DH":{"p":1,"m":0.7,"s":0.4,"a":0.05,"d":0.05,"c":0.05}},"R":{"dCut":60,"dPen":25,"sPen":5,"aPen":5,"gPen":15,"traj":5,"mid":0.6},"P":{"base":145,"v":1,"strong":1.5,"normal":1,"weak":0.5,"same":3,"sameWeak":-1,"slurve":2,"sink":3,"stBase":50,"st":0.05,"conBase":50,"con":0}};
+const W=WT.W,WR=WT.R,WP=WT.P;
 const DIX={捕:1,一:2,二:3,三:4,遊:5,左:6,中:6,右:6};
 const defAt=(x,pos)=>{const v=x.df[DIX[pos]];return v==null?20:v;};
 const KEYB=['パワーヒッター','プルヒッター','広角打法','アベレージヒッター','ラインドライブ','対ストレート○','ローボールヒッター','意外性','代打○','逆境○'];
@@ -332,25 +333,24 @@ function batBonus(x,pos,mode){let b=0;
     else if(n.startsWith('キャッチャー')){if(pos!=='捕')v=0;else if(/[ＦＧ]$/.test(n)&&x.ps[0]!=='捕')v=0;}
     b+=v;}
   const has=k=>x.sp.includes(k);
-  if(!(has('パワーヒッター')||has('ラインドライブ')))b+=(x.traj-2)*5;return b;}
+  if(!(has('パワーヒッター')||has('ラインドライブ')))b+=(x.traj-2)*WR.traj;return b;}
 function bScore(x,pos,mode){
-  if(pos==='DH'){const md=x.df[DPOS.indexOf(x.ps[0])]??20;return Math.round(x.p+.7*x.m+.4*x.s+.05*(md+x.a+x.c)+batBonus(x,'DH',mode));}
-  const d=defAt(x,pos);const w=W[pos];let s=0;
-  for(const k in w){let v=k==='d'?d:x[k];if(v<20&&k!=='p'&&k!=='m')v-=15;s+=w[k]*v;}
-  if(pos==='二'||pos==='遊'){if(d<60)s-=25;if(x.s<60)s-=5;if(x.a<60)s-=5;}
-  const bw=(pos==='二'||pos==='遊'||pos==='中')?.6:1;return Math.round(s+bw*batBonus(x,pos,mode));}
+  const dh=pos==='DH';const d=dh?(x.df[DPOS.indexOf(x.ps[0])]??20):defAt(x,pos);const w=W[pos];let s=0;
+  for(const k in w){let v=k==='d'?d:x[k];if(!dh&&v<20&&k!=='p'&&k!=='m')v-=WR.gPen;s+=w[k]*v;}
+  if(pos==='二'||pos==='遊'){if(d<WR.dCut)s-=WR.dPen;if(x.s<60)s-=WR.sPen;if(x.a<60)s-=WR.aPen;}
+  const bw=(pos==='二'||pos==='遊'||pos==='中')?WR.mid:1;return Math.round(s+bw*batBonus(x,pos,mode));}
 const WEAK=['カーブ','スローカーブ','ナックルカーブ','チェンジアップ','サークルチェンジ','ナックル','超スローボール'];
-function pw(p){if(['カットボール','フォーク','ＳＦＦ'].includes(p.n))return 1.5;if(p.n==='ファストチェンジ'&&p.a>=3)return 1.5;if((p.n==='シンキングスプリット'||p.n==='シンキングツーシーム')&&p.a>=4)return 1.5;if(WEAK.includes(p.n))return .5;return 1;}
+function pw(p){if(['カットボール','フォーク','ＳＦＦ'].includes(p.n))return WP.strong;if(p.n==='ファストチェンジ'&&p.a>=3)return WP.strong;if((p.n==='シンキングスプリット'||p.n==='シンキングツーシーム')&&p.a>=4)return WP.strong;if(WEAK.includes(p.n))return WP.weak;return WP.normal;}
 function pInfo(x){
   const br=x.pitches.filter(p=>p.k>0);let s=br.reduce((t,p)=>t+p.a*pw(p),0);const combo=[];
   const bySlot={};br.forEach(p=>(bySlot[p.k]=bySlot[p.k]||[]).push(p));
-  Object.values(bySlot).forEach(g=>{if(g.length>=2){if(g.some(p=>WEAK.includes(p.n))){s-=1;}else{s+=3;combo.push('同方向2種');}}});
+  Object.values(bySlot).forEach(g=>{if(g.length>=2){if(g.some(p=>WEAK.includes(p.n))){s+=WP.sameWeak;}else{s+=WP.same;combo.push('同方向2種');}}});
   const ns=br.map(p=>p.n);
-  if((ns.includes('スライダー')||ns.includes('Ｈスライダー'))&&ns.includes('スラーブ')){s+=2;combo.push('スラ×スラーブ');}
-  if(ns.filter(n=>['シンキングツーシーム','ファストチェンジ','シンキングスプリット'].includes(n)).length>=2){s+=3;combo.push('シンキング系複数');}
+  if((ns.includes('スライダー')||ns.includes('Ｈスライダー'))&&ns.includes('スラーブ')){s+=WP.slurve;combo.push('スラ×スラーブ');}
+  if(ns.filter(n=>['シンキングツーシーム','ファストチェンジ','シンキングスプリット'].includes(n)).length>=2){s+=WP.sink;combo.push('シンキング系複数');}
   return {br:s,combo};}
 function pScore(x,role){
-  let s=(x.v-145)+pInfo(x).br+(x.st-50)/20;
+  let s=(x.v-WP.base)*WP.v+pInfo(x).br+(x.st-WP.stBase)*WP.st+(x.c-WP.conBase)*WP.con;
   for(const o of x.all){const n=o.n;if(n==='スロースターター'&&role!=='先')continue;s+=PT[n]??0;}
   return Math.round(s*10)/10;}
 function bestScore(x){if(x.type==='P')return pScore(x,x.role[0]);let b=-1e9;for(const c of x.ps){const pos=c==='外'?'右':c;if(W[pos])b=Math.max(b,bScore(x,pos,'free'));}return b;}
@@ -511,7 +511,7 @@ function card(id){
   }else{
     const info=pInfo(x);
     body=`<div class="st"><div>球速<b>${x.v}</b></div><div>コン<b class="g${grade(x.c)}">${grade(x.c)}${x.c}</b></div><div>スタ<b class="g${grade(x.st)}">${grade(x.st)}${x.st}</b></div><div>適性<b style="font-size:14px">${esc(x.role)}</b></div></div>
-    <div class="pt">${[...x.pitches].sort((a,b)=>a.k-b.k).map(p=>`<span class="${pw(p)>1?'s':pw(p)<1?'w':''}">${esc(p.n)}${p.k===0?'':p.a}</span>`).join('')}${info.combo.map(c=>`<span class="s">${c}</span>`).join('')}</div>`;
+    <div class="pt">${[...x.pitches].sort((a,b)=>a.k-b.k).map(p=>`<span class="${pw(p)>WP.normal?'s':pw(p)<WP.normal?'w':''}">${esc(p.n)}${p.k===0?'':p.a}</span>`).join('')}${info.combo.map(c=>`<span class="s">${c}</span>`).join('')}</div>`;
   }
   body+=`<div class="tags">${spTags(x)}</div>`;
   let foot;
