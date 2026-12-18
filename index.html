@@ -99,10 +99,16 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 .pc.act{background:var(--chalk);color:#11241b;box-shadow:0 0 0 2px var(--gold)}
 .pc.act .stt{color:#11241b;opacity:.7}
 .pc[aria-disabled]{cursor:default}
-.bar .go{display:flex;justify-content:flex-end}
+.bar .go{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.bar .go .lefts{font-size:11px;opacity:.75;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar.ready{background:linear-gradient(90deg,var(--turf3),#1d5a35 60%,#3b5a14)}
+.bar.ready #btnOk{background:var(--gold);color:#1a1200;box-shadow:0 0 0 0 rgba(255,200,61,.7);animation:pulse 1.2s ease-out infinite}
+.bar.ready .pc{border-color:var(--gold)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,200,61,.75)}70%{box-shadow:0 0 0 12px rgba(255,200,61,0)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}}
 .bar .go button{min-height:46px;font-size:16px;padding:0 18px;white-space:nowrap}
 .bar .go p{margin:0;font-size:13px;opacity:.85;text-align:right;max-width:12em}
 @media (max-width:719px){
+  .bar .go .lefts{display:none}
   .bar{grid-template-columns:minmax(0,1fr) auto}
   .bar .bt{flex-direction:row;align-items:baseline;gap:8px}
   .bar .chips{grid-column:1/-1;grid-row:2}
@@ -194,7 +200,8 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 .ov{position:fixed;inset:0;background:rgba(5,20,14,.82);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .ov .panel{background:var(--turf);color:var(--chalk);border-radius:20px;padding:clamp(14px,4vw,22px);width:min(560px,100%);border:4px solid var(--gold);max-height:92vh;overflow:auto}
 .ov h2{font-size:26px;text-align:center}
-#lot .panel{text-align:center}
+#lot .panel{text-align:center;position:relative}
+.sndmini{position:absolute;top:10px;right:10px;min-height:36px;padding:0 10px;font-size:12px;background:rgba(255,255,255,.12);color:var(--chalk)}
 #lot p{margin:4px 0 16px;opacity:.9}
 .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px}
 .reel div{border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;background:rgba(255,255,255,.1);border:3px solid transparent;transition:transform .08s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -279,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 <div class="bar" id="bar"></div>
 <header><div class="wrap">
   <div><h1>パワプロ ドラフト会議</h1><p>パワプロ2026-2027・現役12球団の全選手（1.40版データ）から、みんなで指名してチームを作ろう</p></div>
-  <div class="hb"><span id="net"></span><button class="hbtn" id="btnHist">記録を見る</button><button class="hbtn" id="btnNew">ホームに戻る</button></div>
+  <div class="hb"><span id="net"></span><button class="hbtn" id="btnSnd" aria-pressed="true">音：オン</button><button class="hbtn" id="btnHist">記録を見る</button><button class="hbtn" id="btnNew">ホームに戻る</button></div>
 </div></header>
 
 <section id="setup" class="wrap">
@@ -346,6 +353,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 </div></div>
 
 <div id="lot" class="ov" role="dialog" aria-modal="true" aria-labelledby="lotT"><div class="panel">
+  <button class="sndmini" data-snd aria-pressed="true">音：オン</button>
   <h2 id="lotT">抽選！</h2><p id="lotSub"></p>
   <div class="reel" id="reel"></div>
   <div id="lotRes" aria-live="polite"></div>
@@ -699,22 +707,24 @@ function render0(){
         const btns=iControl(i)?openSlots(i,x).map(({s,r})=>`<button class="${cur===r?'on':''}" data-asg="${i}" data-r="${r}">${s.label}</button>`).join(''):`<span class="wait">${S.asg[i]!=null?esc(SL[S.asg[i]].label)+'に配置':'選んでいます…'}</span>`;
         return `<div class="as" style="--pc:${COLORS[i]}"><p><b>${esc(nm(i))}</b>　${esc(x.n)}<small>${esc(TEAMS[x.t])}</small></p><div class="slots">${btns}</div></div>`}).join('');}
     else{$('cands').className='cands'+(showSc?' showsc':'');$('cands').innerHTML=S.cands.map(card).join('');}
-    let bar='';const ids=[...Array(S.n).keys()];
+    let bar='',readyNow=false;const ids=[...Array(S.n).keys()];
     const doneN=ids.filter(i=>S.won[i]!=null||selOf(i)!=null).length;
     const head=`<div class="bt"><b>第${S.round+1}巡</b><span>${esc(slotName)}</span><em>${S.round+1}/${N}${S.n>6&&(S.phase==='pick'||S.phase==='repick')?'・済'+doneN+'/'+S.n:''}</em></div>`;
     if(S.phase==='pick'||S.phase==='repick'){
       const chips=ids.map(i=>{const w=S.won[i],s=selOf(i);return chip(i,w!=null?'won':s!=null?'done':'now',w!=null?(S.n>6?'獲得':'獲得：'+ALL[w].n):s!=null?'選択完了':'選択中');}).join('');
       const ready=ids.filter(i=>S.won[i]==null).every(i=>S.sel[i]!=null);
-      const left=ids.filter(i=>S.won[i]==null&&S.sel[i]==null).length;
-      bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?'指名を確定':'あと'+left+'人'}</button>`}</div>`;}
+      const leftIds=ids.filter(i=>S.won[i]==null&&S.sel[i]==null);const left=leftIds.length;
+      const rk=S.id+':'+stampOf();if(ready&&!guest&&READY_KEY!==rk){READY_KEY=rk;setTimeout(notifyReady,0);}if(!ready&&READY_KEY===rk)READY_KEY=null;
+      readyNow=ready;
+      bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'全員そろいました。ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?'全員そろった！指名を確定':'あと'+left+'人'}</button>${!ready&&left<=3?`<small class="lefts">${leftIds.map(i=>esc(nm(i))).join('・')}</small>`:''}`}</div>`;}
     else if(S.phase==='assign'){
       const chips=ids.map(i=>{const r=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];return chip(i,r!=null?'done':'now',r!=null?SL[r].label:'配置中');}).join('');
       bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?'<p>全員が置いたら、ホストが進めます</p>':`<button id="btnPlace" ${S.asg.every(v=>v!=null)?'':'disabled'}>配置して次へ</button>`}</div>`;}
     else bar=`${head}<div class="go"><p>${S.phase==='lottery'?'抽選中…':'指名結果を発表中…'}</p></div>`;
-    $('bar').innerHTML=bar;
+    $('bar').innerHTML=bar;$('bar').classList.toggle('ready',readyNow&&(S.phase==='pick'||S.phase==='repick'));
     $('btnReroll').disabled=!(S.phase==='pick'&&S.sel.every(v=>v==null)&&S.won.every(v=>v==null));
     $('btnUndo').disabled=!(S.log.length&&S.phase==='pick'&&S.won.every(v=>v==null));
-  }else $('bar').innerHTML='';
+  }else{$('bar').innerHTML='';$('bar').classList.remove('ready');}
   renderRosters(S,$('rg'));
   $('rosTitle').textContent=S.round>=N?'ドラフト完了！指名ボード':'指名ボード';
   $('luBox').style.display=S.round>=N?'':'none';if(S.round>=N)renderLineup(S,$('lu'),true);
@@ -859,24 +869,64 @@ function maybeReveal(){
 /* ---- 抽選演出（スロット風） ---- */
 let lotTimer=null;
 function maybeLottery(){
-  const L=S&&S.lot;if(!L||S.phase!=='lottery'){$('lot').style.display='none';return;}
+  const L=S&&S.lot;if(!L||S.phase!=='lottery'){if($('lot').style.display!=='none')drumrollStop();$('lot').style.display='none';return;}
   if(NET.lastLot===L.id)return;NET.lastLot=L.id;
   $('lot').style.display='flex';$('lotSub').textContent=`${ALL[L.key].n}（${TEAMS[ALL[L.key].t]}）を${L.who.length}人が指名！`;
   $('reel').innerHTML=L.who.map(i=>`<div data-i="${i}" style="border-color:${COLORS[i]}">${esc(nm(i))}</div>`).join('');
   $('lotRes').textContent='';$('btnLotOk').style.display='none';
   const tiles=[...$('reel').children];const wi=L.who.indexOf(L.winner);
   const reduce=!!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const total=reduce?0:L.who.length*5+wi;let step=0,delay=70;
+  const base=Math.max(L.who.length*5,26);const total=reduce?0:base-(base%L.who.length)+wi;let step=0,delay=70;
+  if(total>0)drumrollStart();
   clearTimeout(lotTimer);
   const tick=()=>{tiles.forEach(t=>t.className='');
-    if(step>=total){tiles[wi].className='win';$('lotRes').textContent=`${nm(L.winner)}が獲得！`;if(NET.role!=='guest')$('btnLotOk').style.display='';return;}
+    if(step>=total){drumrollStop();tada();tiles[wi].className='win';$('lotRes').textContent=`${nm(L.winner)}が獲得！`;if(NET.role!=='guest')$('btnLotOk').style.display='';return;}
     tiles[step%tiles.length].className='hit';step++;if(total-step<6)delay*=1.35;lotTimer=setTimeout(tick,delay);};
   tick();}
+
+/* ================= 音（Web Audioで合成。音声ファイルは使わない） ================= */
+const SND={on:(()=>{try{return localStorage.getItem('pwdraft.sound')!=='off'}catch(e){return true}})(),ctx:null,noise:null,roll:null};
+function actx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{SND.ctx=new C();}catch(e){return null;}}
+  if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx;}
+/* スマホは操作のあとでないと音が出せないので、最初のタップで準備しておく */
+document.addEventListener('pointerdown',()=>{if(SND.on)actx();},{capture:true,passive:true});
+function noiseBuf(c){if(SND.noise)return SND.noise;const b=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return SND.noise=b;}
+function env(c,t,peak,attack,decay){const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+attack);g.gain.exponentialRampToValueAtTime(0.0001,t+attack+decay);g.connect(c.destination);return g;}
+function snare(c,t,vol){const n=c.createBufferSource();n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;f.Q.value=.8;
+  n.connect(f);f.connect(env(c,t,vol,.003,.09));n.start(t,Math.random()*.5,.12);
+  const o=c.createOscillator();o.type='triangle';o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(140,t+.06);o.connect(env(c,t,vol*.5,.002,.06));o.start(t);o.stop(t+.08);}
+function drumrollStart(){if(!SND.on)return;const c=actx();if(!c)return;drumrollStop();
+  let next=c.currentTime+.03,vol=.06;const t0=next;
+  SND.roll=setInterval(()=>{while(next<c.currentTime+.12){snare(c,next,vol);next+=.042+Math.random()*.008;vol=Math.min(.42,vol+.006);}if(c.currentTime-t0>12)drumrollStop();},25);}
+function drumrollStop(){if(SND.roll){clearInterval(SND.roll);SND.roll=null;}}
+function brass(c,t,freq,dur,vol){const o=c.createOscillator(),o2=c.createOscillator();o.type='sawtooth';o2.type='square';o.frequency.value=freq;o2.frequency.value=freq*1.003;
+  const f=c.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(3200,t+.05);f.frequency.exponentialRampToValueAtTime(1400,t+dur);
+  const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);}
+function crash(c,t){const n=c.createBufferSource();n.buffer=noiseBuf(c);const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=5200;n.connect(f);f.connect(env(c,t,.22,.004,1.1));n.start(t);n.stop(t+1.2);
+  const k=c.createOscillator();k.type='sine';k.frequency.setValueAtTime(130,t);k.frequency.exponentialRampToValueAtTime(45,t+.18);k.connect(env(c,t,.7,.003,.22));k.start(t);k.stop(t+.3);}
+/* 「たたーん！」：短い音のあとに和音とシンバル */
+function tada(){if(!SND.on)return;const c=actx();if(!c)return;const t=c.currentTime+.02;
+  [392,494,587].forEach(f=>brass(c,t,f,.13,.06));snare(c,t,.35);
+  const t2=t+.16;[523,659,784,1047].forEach(f=>brass(c,t2,f,1.1,.055));crash(c,t2);}
+/* 全員そろったときの合図 */
+function chime(){if(!SND.on)return;const c=actx();if(!c)return;const t=c.currentTime+.02;
+  [[880,0],[1318.5,.13]].forEach(([f,d])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(env(c,t+d,.25,.005,.6));o.start(t+d);o.stop(t+d+.7);
+    const h=c.createOscillator();h.type='sine';h.frequency.value=f*2;h.connect(env(c,t+d,.06,.005,.3));h.start(t+d);h.stop(t+d+.4);});}
+function setSound(on){SND.on=on;try{localStorage.setItem('pwdraft.sound',on?'on':'off')}catch(e){}if(on){actx();chime();}else drumrollStop();showSnd();}
+function showSnd(){document.querySelectorAll('#btnSnd,[data-snd]').forEach(b=>{b.textContent=SND.on?'音：オン':'音：オフ';b.setAttribute('aria-pressed',String(SND.on));});}
+const __sndHook={tada:c=>{const t=.05;[392,494,587].forEach(f=>brass(c,t,f,.13,.06));snare(c,t,.35);[523,659,784,1047].forEach(f=>brass(c,t+.16,f,1.1,.055));crash(c,t+.16);},
+  chime:c=>{const o=c.createOscillator();o.frequency.value=880;o.connect(env(c,.05,.25,.005,.6));o.start(.05);o.stop(.8);},
+  roll:c=>{let n=.03,v=.06;while(n<2.5){snare(c,n,v);n+=.045;v=Math.min(.42,v+.006);}}};
+let READY_KEY=null;
+function notifyReady(){/* 全員の指名がそろった瞬間に1回だけ鳴らす */
+  chime();try{if(SND.on)navigator.vibrate?.([60,40,60]);}catch(e){}toast('全員の指名がそろいました');}
 
 /* ================= 操作 ================= */
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.set){const v=t.dataset.v;readNames();if(t.dataset.set==='segHP'){CFG.hostPlays=v==='play';renderSetup();return;}const k={segN:'n',segN2:'n',segC:'cand',segB:'bench',segSP:'sp',segL:'league',segS:'strength'}[t.dataset.set];CFG[k]=/^\d+$/.test(v)?+v:v;if(k==='n'&&CFG.n<=8&&t.dataset.set==='segN')CFG.more=false;renderSetup();return;}
+  if(t.id==='btnSnd'||t.dataset.snd!==undefined){setSound(!SND.on);return;}
   if(t.dataset.more){readNames();CFG.more=!CFG.more;renderSetup();return;}
   if(t.dataset.seat!==undefined&&S){NET.seat=+t.dataset.seat;sendGuest({t:'seat',seat:NET.seat});render();return;}
   if(t.dataset.act!==undefined&&S){ACT=+t.dataset.act;render();return;}
@@ -972,8 +1022,8 @@ function start(data){
   if(saved&&saved.names&&Array.isArray(saved.picks)&&saved.n){S=saved;if(S.phase==='reveal'){S.phase=(S.rev&&S.rev.from)||'pick';S.rev=null;}if(S.phase==='lottery'){S.phase='pick';S.sel=Array(S.n).fill(null);S.won=Array(S.n).fill(null);S.lot=null;S.lots=[];}
     if(S.round<nSlots()&&!S.cands?.length)S.cands=gen();}
   render();}
-start({});
-window.__test={get S(){return S},ALL,NET};
+start({});showSnd();
+window.__test={get S(){return S},ALL,NET,snd:__sndHook};
 }
 
 </script>
