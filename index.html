@@ -224,6 +224,9 @@ details.pl li.off .dot,details.pl li.empty .dot{background:transparent;border:2p
 details.pl li b{font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 details.pl li small{font-size:11px;color:var(--mute);white-space:nowrap}
 details.pl li.off small{color:var(--red);font-weight:700}
+details.pl.reo summary{font-weight:600;color:var(--mute)}
+details.pl .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+details.pl .acts button,.nbn .acts button{min-height:42px}
 details.pl .kick{min-height:34px;padding:0 10px;font-size:12px;background:var(--card);color:var(--red);border:1px solid var(--red)}
 .claimname{grid-column:1/-1}
 #lastRoom button{width:100%;margin-top:12px;background:var(--gold);color:#1a1200;min-height:48px}
@@ -875,6 +878,10 @@ function hostResumeInfo(){if(NET.role!=='local'||!S)return null;try{const h=JSON
 function renderNetBox(){const el=$('netBox');if(!el)return;let h='';
   const hr=hostResumeInfo();
   if(hr)h=`<div class="nbn"><p><b>オンラインの部屋（部屋番号 ${esc(hr.code)}）の途中です。</b>ページを開き直したので、部屋がいったん閉じています。再開すると、参加者は自動でつながり直します。</p><div class="acts"><button data-resume="1">部屋を再開する</button><button class="sub" data-noresume="1">この端末だけで続ける</button></div></div>`;
+  else if(NET.role==='local'&&S&&S.n>1&&S.round<nSlots()){
+    /* 端末に残っている途中のドラフトを、新しい部屋番号のオンラインの部屋として続ける */
+    h=NET.reopen?`<div class="nbn"><p><b>あなたはどの席？</b>部屋を作ると部屋番号が出るので、ほかの人に伝えてね。ほかの人は部屋番号を入れて、参加者リストから自分の名前を選ぶと続きから入れます。</p><div class="acts">${[...Array(S.n).keys()].map(i=>`<button data-reopen="${i}">${esc(nm(i))}</button>`).join('')}<button class="sub" data-reopen="mc">進行役だけ</button><button class="sub" data-reopen="x">やめる</button></div></div>`
+      :`<details class="pl reo"><summary>この続きをオンラインで遊ぶ（ホスト用）</summary><div class="acts"><button data-reopen="ask">オンラインの部屋を作って続ける</button></div></details>`;}
   else if(NET.role==='host'||NET.role==='guest'){
     if(NET.role==='host'&&NET.resuming)h+=`<div class="nbn"><p>部屋 ${esc(NET.code)} を再開しています…（前の接続が切れるまで少し待っています）</p></div>`;
     if(NET.role==='guest'&&NET.reconnecting)h+=`<div class="nbn"><p>ホストとの接続が切れました。つなぎ直しています…（${NET.retry}回目）</p></div>`;
@@ -1138,6 +1145,8 @@ document.addEventListener('click',e=>{
   if(t.dataset.csv){const d=t.dataset.csv==='cur'?snapshotOf(S):HIST[t.dataset.csv];if(d)saveCsv(d);return;}
   if(t.dataset.copy){const d=t.dataset.copy==='cur'?snapshotOf(S):HIST[t.dataset.copy];if(d)copyText(d);return;}
   if(t.dataset.resume){const h=hostResumeInfo();if(!h)return;NET.role='host';NET.owners={};NET.hostSeat=h.hostSeat??null;if(NET.hostSeat!=null)NET.owners[NET.hostSeat]=HOSTID;NET.resuming=true;ACT=null;hostRoom(0,h.code);render();return;}
+  if(t.dataset.reopen){const v=t.dataset.reopen;if(v==='ask'){NET.reopen=true;render();return;}if(v==='x'){NET.reopen=false;render();return;}
+    NET.reopen=false;NET.role='host';NET.owners={};NET.hostSeat=v==='mc'?null:+v;if(NET.hostSeat!=null)NET.owners[NET.hostSeat]=HOSTID;ACT=null;hostRoom();render();return;}
   if(t.dataset.noresume){try{localStorage.removeItem(HK_ROOM)}catch(e){}render();return;}
   if(t.dataset.rejoin){NET.gaveUp=false;NET.retry=0;joinRoom(NET.code,{auto:true});render();return;}
   if(t.dataset.kick!==undefined&&NET.role==='host'){const i=+t.dataset.kick;askCfm(`${S.names[i]||'この人'}を外す？`,`接続を切って、この席を空けます。ここまでの指名はそのまま残ります。あとから別の人がこの席に入るか、あなたが代わりに指名できます。`,'外す',()=>kickSeat(i));return;}
