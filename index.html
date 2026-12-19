@@ -721,7 +721,7 @@ function card(id){
   if(wonBy>=0)foot=`<div class="got" style="--pc:${COLORS[wonBy]}">${esc(nm(wonBy))}が獲得</div>`;
   else if(!active||a==null)foot='';
   else{const on=selOf(a)===id;const ok=canPlace(a,x);
-    foot=`<button class="pick ${on?'on':''}" style="--pc:${COLORS[a]}" data-pick="${id}" ${ok?'':'disabled'}>${!ok?'置ける枠がありません':on?'指名中（もう一度押すと取り消し）':(NET.role==='guest'||isMe(a)?'この選手を指名':esc(nm(a))+'が指名')}</button>`;}
+    foot=`<button class="pick ${on?'on':''}" style="--pc:${COLORS[a]}" data-pick="${id}" ${ok?'':'disabled'}>${!ok?'置ける枠がありません':on?'指名中（もう一度押すと取り消し）':(NET.role==='guest'||isMe(a)||S.n===1?'この選手を指名':esc(nm(a))+'が指名')}</button>`;}
   const mine=a!=null&&selOf(a)===id;
   const sub=x.type==='B'?esc(x.ps[0])+'がメイン':'投手・'+esc(x.role);
   return `<article class="c ${mine?'sel':''} ${wonBy>=0?'taken':''} ${x.ob?'ob':''}" style="${a!=null?'--pc:'+COLORS[a]:''}">${x.ob?'<span class="obb" aria-label="OB選手">OB</span>':''}<div class="ch"><h3>${esc(x.n)}</h3><span class="tm">${esc(teamLabel(x))}　${sub}</span><span class="sc">${sc}</span></div>${body}${foot}</article>`;}
@@ -756,7 +756,7 @@ function render0(){
     let hint='';
     if(S.phase==='pick'||S.phase==='repick'){
       if(a==null)hint=guest?'獲得が決まりました。ほかの人の指名を待っています。':NET.role==='host'?(NET.hostSeat==null?'あなたは進行役です。':'あなたの指名は決まっています。')+'全員の指名がそろったら「指名を確定」を押してください。'+(myTurnSeats().length?'まだ参加していない人の分は、上の名前を押すと代わりに指名できます。':''):'この端末で指名する人はいません。みんなの指名を待っています。';
-      else hint=(S.phase==='repick'?'抽選に外れたので、残りの候補から選び直してください。':'')+(guest?'指名したい選手の「この選手を指名」を押してください。':NET.role==='host'?(isMe(a)?`あなた（${nm(a)}）の指名です。指名したい選手を押してください。`:`まだ参加していない${nm(a)}の分を、代わりに指名しています。`)+(myTurnSeats().some(i=>!isMe(i))?'まだ参加していない人の分は、上の名前を押すと代わりに指名できます。':''):`${nm(a)}の番です。指名したい選手を押してください。ほかの人の番にするときは、上の名前を押します。`);}
+      else hint=(S.phase==='repick'?'抽選に外れたので、残りの候補から選び直してください。':'')+(guest?'指名したい選手の「この選手を指名」を押してください。':NET.role==='host'?(isMe(a)?`あなた（${nm(a)}）の指名です。指名したい選手を押してください。`:`まだ参加していない${nm(a)}の分を、代わりに指名しています。`)+(myTurnSeats().some(i=>!isMe(i))?'まだ参加していない人の分は、上の名前を押すと代わりに指名できます。':''):S.n===1?'指名したい選手を選んで「この選手に決定」を押してください。':`${nm(a)}の番です。指名したい選手を押してください。ほかの人の番にするときは、上の名前を押します。`);}
     else if(S.phase==='assign')hint='獲得した選手を、自分のチームのどの枠に置くか決めてください。';
     else if(S.phase==='lottery')hint='抽選中です。';else if(S.phase==='reveal')hint='指名結果を発表しています。';
     $('hint').textContent=hint;
@@ -774,9 +774,9 @@ function render0(){
       const chips=ids.map(i=>{const w=S.won[i],s=selOf(i);return chip(i,w!=null?'won':s!=null?'done':'now',w!=null?(S.n>6?'獲得':'獲得：'+ALL[w].n):s!=null?'選択完了':'選択中');}).join('');
       const ready=ids.filter(i=>S.won[i]==null).every(i=>S.sel[i]!=null);
       const leftIds=ids.filter(i=>S.won[i]==null&&S.sel[i]==null);const left=leftIds.length;
-      const rk=S.id+':'+stampOf();if(ready&&!guest&&READY_KEY!==rk){READY_KEY=rk;setTimeout(notifyReady,0);}if(!ready&&READY_KEY===rk)READY_KEY=null;
+      const rk=S.id+':'+stampOf();if(ready&&!guest&&S.n>1&&READY_KEY!==rk){READY_KEY=rk;setTimeout(notifyReady,0);}if(!ready&&READY_KEY===rk)READY_KEY=null;
       readyNow=ready;
-      bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'全員そろいました。ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?'全員そろった！指名を確定':'あと'+left+'人'}</button>${!ready&&left<=3?`<small class="lefts">${leftIds.map(i=>esc(nm(i))).join('・')}</small>`:''}`}</div>`;}
+      bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?`<p>${left?'あと'+left+'人が選択中':'全員そろいました。ホストの確定を待っています'}</p>`:`<button id="btnOk" ${ready?'':'disabled'}>${ready?(S.n===1?'この選手に決定':'全員そろった！指名を確定'):(S.n===1?'選手を選んでください':'あと'+left+'人')}</button>${!ready&&left<=3?`<small class="lefts">${leftIds.map(i=>esc(nm(i))).join('・')}</small>`:''}`}</div>`;}
     else if(S.phase==='assign'){
       const chips=ids.map(i=>{const r=guest&&i===NET.seat?(NET.myAsg??S.asg[i]):S.asg[i];return chip(i,r!=null?'done':'now',r!=null?SL[r].label:'配置中');}).join('');
       bar=`${head}<div class="chips ${S.n>6?'many':''}">${chips}</div><div class="go">${guest?'<p>全員が置いたら、ホストが進めます</p>':`<button id="btnPlace" ${S.asg.every(v=>v!=null)?'':'disabled'}>配置して次へ</button>`}</div>`;}
@@ -808,7 +808,8 @@ function renderSetup(){
   if(CFG.way==='guest'&&!$('myName').value){try{$('myName').value=localStorage.getItem('pwdraft.myname')||''}catch(e){}}
   const seg=(id,vals,cur,lab)=>$(id).innerHTML=vals.map(v=>`<button data-set="${id}" data-v="${v}" class="${String(v)===String(cur)?'on':''}" aria-pressed="${String(v)===String(cur)}">${lab(v)}</button>`).join('');
   if(CFG.n>8)CFG.more=true;
-  seg('segN',[2,3,4,5,6,7,8],CFG.n,v=>v);
+  if(host&&CFG.n<2)CFG.n=2;
+  seg('segN',host?[2,3,4,5,6,7,8]:[1,2,3,4,5,6,7,8],CFG.n,v=>v);
   $('segN').insertAdjacentHTML('beforeend',`<button data-more="1" class="${CFG.n>8?'on':''} more" aria-expanded="${CFG.more}">${CFG.n>8?CFG.n:'9〜'}</button>`);
   $('segN2').style.display=CFG.more?'':'none';
   seg('segN2',[9,10,11,12,13,14,15,16],CFG.n,v=>v);
@@ -885,7 +886,9 @@ function onLUChange(t){const i=+t.dataset.lu,k=+t.dataset.row;const lu=getLU(S,i
 function startPhase(){S.stamp++;ACT=null;}
 function confirmPicks(){
   const items=[...Array(S.n).keys()].filter(i=>S.won[i]==null).map(i=>({i,k:S.sel[i]}));
-  S.rev={id:Math.random().toString(36).slice(2,8),from:S.phase,round:S.round,items};S.phase='reveal';lsSet(LK,S);render();changed();maybeReveal();}
+  S.rev={id:Math.random().toString(36).slice(2,8),from:S.phase,round:S.round,items};S.phase='reveal';
+  if(S.n===1){revealDone();return;}  /* 1人用：かぶりも発表もないので、そのまま次の巡へ */
+  lsSet(LK,S);render();changed();maybeReveal();}
 function revealDone(){
   if(!S||S.phase!=='reveal')return;S.rev=null;S.phase='pick';
   const groups={};[...Array(S.n).keys()].forEach(i=>{if(S.won[i]!=null)return;const k=S.sel[i];(groups[k]=groups[k]||[]).push(i);});
