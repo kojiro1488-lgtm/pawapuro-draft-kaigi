@@ -189,6 +189,24 @@ legend,.lg{font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px;pa
 .tags b.gd{color:#a87400;background:linear-gradient(180deg,#fff1b8,#ffd75c);border-radius:4px;padding:0 4px;font-weight:800}
 .pb td.obc b{color:light-dark(#8a5d00,#ffd970)}
 
+
+/* ---- 球団順 ---- */
+.bsort{display:inline-flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+.bsort button{background:transparent;color:var(--ink);min-height:40px;padding:0 16px;font-size:15px;border-radius:8px}
+.bsort button.on{background:var(--turf);color:#fff}
+.tsort{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.tsb{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--pc);border-radius:var(--r);padding:10px 12px}
+.tsb h3{font-size:18px;margin-bottom:4px}
+.tg{padding:6px 0;border-top:1px solid var(--line)}
+.tg:first-of-type{border-top:0}
+.tg h4{margin:0 0 2px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+.tg h4 small{font-weight:400}
+.tg ul{list-style:none;margin:0;padding:0}
+.tg li{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:1px 0}
+.tg li b{font-size:15px}
+.tg li small{font-size:11px;color:var(--mute);white-space:nowrap}
+.tg li.obc b{color:light-dark(#8a5d00,#ffd970)}
+
 /* ---- 指名ボード ---- */
 #rosters{padding:20px 0 30px}
 #rosters h2{font-size:24px;margin-bottom:10px}
@@ -794,9 +812,19 @@ function fitBar(){const b=$('bar');const on=!!S&&b.innerHTML!=='';document.body.
 addEventListener('resize',fitBar);if(window.ResizeObserver)new ResizeObserver(fitBar).observe($('bar'));
 
 /* ---- 指名ボード（行＝枠、列＝プレイヤー） ---- */
+/* ---- 球団順（獲得した選手を、球団ごとにまとめる。パワプロで選手を探すときの順） ---- */
+let BSORT='slot';
+function teamGroups(d,i){const SL=SLd(d);const G={};
+  d.picks[i].forEach((id,r)=>{const x=P(id);if(!x)return;(G[x.t]=G[x.t]||[]).push({x,slot:SL[r]});});
+  return Object.keys(G).map(Number).sort((a,b)=>a-b).map(t=>({t,list:G[t].sort((a,b)=>(a.x.type===b.x.type?0:a.x.type==='B'?-1:1))}));}
+function renderByTeam(d){return `<div class="tsort">${d.picks.map((_,i)=>`<section class="tsb" style="--pc:${COLORS[i]}"><h3>${esc(d.names[i]||'プレイヤー'+(i+1))}</h3>${teamGroups(d,i).map(g=>`<div class="tg"><h4>${esc(TEAMS[g.t])}<small>${g.list.length}人</small></h4><ul>${g.list.map(o=>`<li class="${o.x.ob?'obc':''}"><b>${esc(dispName(o.x))}</b><small>${esc(o.slot.label)}${o.x.ob&&o.x.yr?'・'+o.x.yr+'年版':''}</small></li>`).join('')}</ul></div>`).join('')}</section>`).join('')}</div>`;}
 function renderRosters(d,el){
   const SL=SLd(d);const n=d.picks.length;const live=d===S&&S.round<SL.length;
-  el.innerHTML=`<div class="pbw"><table class="pb" style="--n:${n}"><thead><tr><th class="sl" scope="col">枠</th>${d.picks.map((_,i)=>`<th scope="col" style="--pc:${COLORS[i]}">${esc(d.names[i]||'プレイヤー'+(i+1))}</th>`).join('')}</tr></thead>
+  if(!live){const tog=`<div class="bsort" role="group" aria-label="並び順"><button data-bsort="slot" class="${BSORT==='slot'?'on':''}" aria-pressed="${BSORT==='slot'}">枠の順</button><button data-bsort="team" class="${BSORT==='team'?'on':''}" aria-pressed="${BSORT==='team'}">球団順</button></div>`;
+    if(BSORT==='team'){el.innerHTML=tog+renderByTeam(d);return;}
+    el.innerHTML=tog;el.insertAdjacentHTML('beforeend',boardHTML(d,SL,n,live));return;}
+  el.innerHTML=boardHTML(d,SL,n,live);}
+function boardHTML(d,SL,n,live){return `<div class="pbw"><table class="pb" style="--n:${n}"><thead><tr><th class="sl" scope="col">枠</th>${d.picks.map((_,i)=>`<th scope="col" style="--pc:${COLORS[i]}">${esc(d.names[i]||'プレイヤー'+(i+1))}</th>`).join('')}</tr></thead>
   <tbody>${SL.map((s,r)=>`<tr class="${live&&d.mode!=='free'&&r===S.round?'now':''} ${s.role&&!SL[r-1]?.role?'gap':''}${s.bench&&!SL[r-1]?.bench?' gap':''}"><th class="sl" scope="row">${s.label}</th>${d.picks.map(row=>{const x=P(row[r]);return x?`<td class="${x.ob?'obc':''}"><b>${esc(dispName(x))}</b><small>${esc(teamLabel(x))}</small></td>`:'<td class="e">—</td>'}).join('')}</tr>`).join('')}</tbody></table></div>`;}
 
 /* ---- 設定画面 ---- */
@@ -1032,6 +1060,7 @@ document.addEventListener('click',e=>{
   if(t.id==='btnHist'){showView('hist');loadHist();return;}
   if(t.dataset.csv){const d=t.dataset.csv==='cur'?snapshotOf(S):HIST[t.dataset.csv];if(d)saveCsv(d);return;}
   if(t.dataset.copy){const d=t.dataset.copy==='cur'?snapshotOf(S):HIST[t.dataset.copy];if(d)copyText(d);return;}
+  if(t.dataset.bsort){BSORT=t.dataset.bsort;if($('hist').style.display==='block'&&HVIEW&&$('hvg'))renderRosters(HVIEW,$('hvg'));else render();return;}
   if(t.dataset.lut!==undefined){LUT=+t.dataset.lut;if($('hist').style.display==='block'&&HVIEW&&$('hlu'))renderLineup(HVIEW,$('hlu'),false);else render();return;}
   if(t.dataset.lurec!==undefined&&S){const i=+t.dataset.lurec;setLU(i,recOrder(getLU(S,i)));toast('おすすめの打順にしました');return;}
   if(t.dataset.lureset!==undefined&&S){const i=+t.dataset.lureset;setLU(i,defaultLU(S,i));toast('ドラフトの並びに戻しました');return;}
@@ -1067,6 +1096,7 @@ function rows(d){
   const SL=SLd(d);const lab=x=>x?dispName(x)+'('+teamLabel(x)+')':'';const names=d.names;
   const out=[['チーム表'],['枠',...names.flatMap(n=>[n,'球団'])]];
   SL.forEach((s,r)=>out.push([s.label,...d.picks.flatMap(row=>{const x=P(row[r]);return [x?dispName(x):'',x?teamLabel(x):''];})]));
+  if(d.round>=SL.length){out.push([],['球団順']);names.forEach((nm0,i)=>{out.push([nm0]);teamGroups(d,i).forEach(g=>g.list.forEach(o=>out.push(['',TEAMS[g.t],dispName(o.x),o.slot.label])));});}
   if(d.round>=SL.length){out.push([],['オーダー'],['打順',...names.flatMap(n=>[n,'守備'])]);
     const L=names.map((_,i)=>getLU(d,i));for(let k=0;k<9;k++)out.push([k+1+'番',...L.flatMap(lu=>lu[k]?[dispName(ALL[lu[k].id]),lu[k].pos]:['',''])]);}
   out.push([],['指名の記録'],['巡',...names.map(n=>n+'の指名'),'抽選','候補']);
