@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;
   --bg:light-dark(#eef3ef,#0b1a14);--card:light-dark(#fff,#12271e);--ink:light-dark(#11241b,#e8f1ec);--mute:light-dark(#566a60,#9db3a7);--line:light-dark(#d3e0d7,#24413a);
   --turf:#0f4d36;--turf2:#16694a;--turf3:#0a3626;--chalk:#f6f3e8;--gold:#ffc83d;--red:#d8432c;
-  --c0:#ff7a1a;--c1:#2f7de1;--c2:#c2378f;--c3:#7a5cd6;--c4:#0f9b8e;--c5:#e0484e;--c6:#6f9a12;--c7:#9a6a2c;--c8:#3d9be9;--c9:#e8a317;--c10:#5b8c5a;--c11:#b5487a;--c12:#4b5fc4;--c13:#d0683a;--c14:#2aa7b8;--c15:#8a8f2a;
+  --c0:#ff7a1a;--c1:#2f7de1;--c2:#c2378f;--c3:#7a5cd6;--c4:#0f9b8e;--c5:#e0484e;--c6:#6f9a12;--c7:#9a6a2c;--c8:#3d9be9;--c9:#e8a317;--c10:#5b8c5a;--c11:#b5487a;--c12:#4b5fc4;--c13:#d0683a;--c14:#2aa7b8;--c15:#8a8f2a;--c16:#1f4e79;--c17:#666e7a;
   --r:14px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -438,7 +438,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const grade=v=>v>=90?'S':v>=80?'A':v>=70?'B':v>=60?'C':v>=50?'D':v>=40?'E':v>=20?'F':'G';
 const decSp=s=>[...s].map(c=>SPN[A36.indexOf(c)]).filter(Boolean);
 const decAll=s=>{const o=[];for(let i=0;i+1<s.length;i+=2){const v=SPD[A36.indexOf(s[i])*62+A36.indexOf(s[i+1])];if(v){const neg=v[0]==='-';const n=neg?v.slice(1):v;o.push({n,bad:neg||/.[ＥＦＧ]$/.test(n)});}}return o;};
-const MAXN=16;const COLORS=[...Array(MAXN).keys()].map(i=>'var(--c'+i+')');
+const MAXN=18;const COLORS=[...Array(MAXN).keys()].map(i=>'var(--c'+i+')');
 const DPOS=['投','捕','一','二','三','遊','外'];
 
 const ALL=[],KEYID={};
@@ -840,9 +840,9 @@ function renderSetup(){
   seg('segN',host?[2,3,4,5,6,7,8]:[1,2,3,4,5,6,7,8],CFG.n,v=>v);
   $('segN').insertAdjacentHTML('beforeend',`<button data-more="1" class="${CFG.n>8?'on':''} more" aria-expanded="${CFG.more}">${CFG.n>8?CFG.n:'9〜'}</button>`);
   $('segN2').style.display=CFG.more?'':'none';
-  seg('segN2',[9,10,11,12,13,14,15,16],CFG.n,v=>v);
+  seg('segN2',[9,10,11,12,13,14,15,16,17,18],CFG.n,v=>v);
   if(CFG.cand<CFG.n)CFG.cand=CFG.n;
-  const cv=CFG.n<=8?[4,5,6,7,8].filter(v=>v>=CFG.n):[...Array(17-CFG.n).keys()].map(k=>CFG.n+k).filter((v,i,arr)=>arr.length<=8||i%2===0||v===16);
+  const cv=CFG.n<=8?[4,5,6,7,8].filter(v=>v>=CFG.n):[...Array(MAXN+1-CFG.n).keys()].map(k=>CFG.n+k).filter((v,i,arr)=>arr.length<=8||i%2===0||v===MAXN);
   if(!cv.includes(CFG.cand))CFG.cand=cv[0];
   seg('segC',cv,CFG.cand,v=>v);
   seg('segB',[0,1,2,3,4,5],CFG.bench,v=>v?v+'人':'なし');
