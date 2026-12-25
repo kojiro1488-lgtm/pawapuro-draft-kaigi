@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>パワプロ 大会運営</title>
+<meta name="claude:search" content="パワプロの大会を運営するページ。トーナメント、リーグ戦、予選リーグから決勝トーナメントの3形式を作り、参加者が試合結果と使用投手を入力する。投手記録のスクショから投手名と投球回を読み取り、次の試合で登板できない投手を表示する。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/taikai/style.css">
+</head>
+<body>
+<style>
+.sitenav{background:#0a2219;color:#f6f3e8;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+.sitenav ul{display:flex;list-style:none;margin:0 auto;padding:0;max-width:1220px}
+.sitenav li{flex:0 1 auto}
+.sitenav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;color:inherit;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;border-bottom:3px solid transparent;opacity:.8}
+.sitenav a:hover{opacity:1}.sitenav a[aria-current]{opacity:1;border-color:#ffc83d}
+.sitenav a:focus-visible{outline:3px solid #ffc83d;outline-offset:-3px}
+.sitenav+header,.sitenav~header{padding-top:0}
+body.drafting .sitenav{display:none}
+@media (max-width:520px){.sitenav li{flex:1 1 0}.sitenav a{padding:0 4px}}
+</style>
+<nav class="sitenav" aria-label="ページの切り替え"><ul><li><a href="/">ドラフト会議</a></li><li><a href="/2pick/">2Pick</a></li><li><a href="/taikai/" aria-current="page">大会運営</a></li></ul></nav>
+<header><div class="wrap"><div><h1 id="ttl">パワプロ 大会運営</h1><p id="sub">トーナメント・リーグ戦・予選リーグ＋決勝に対応</p></div><div class="hb" id="hb"></div></div></header>
+<div id="note" role="status" hidden></div>
+<main class="wrap" id="app"><p class="hint">読み込んでいます…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<datalist id="names"></datalist>
+<script type="module" src="/taikai/app.js"></script>
+</body>
+</html>
